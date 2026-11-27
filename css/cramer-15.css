@@ -1,0 +1,203 @@
+/* Inc 14: Inverse Cramer tab. Ported from Dashboard Designer's option B prototype
+   ((internal spec), shared/ic.css + app.css),
+   every rule scoped to #tab-cramer so the other tabs are untouched. Spec: (internal spec) */
+.tabs .new{font-size:12px;color:#0b0d12;background:#7aa2ff;border-radius:4px;padding:0 4px;margin-left:5px;font-weight:700}
+body.on-cramer #filters{display:none}
+#tab-cramer{padding:0 !important;max-width:none}
+#tab-cramer .ic-src{margin:10px 20px 0;color:#8b95a8;font-size:12px}
+#tab-cramer .ic-src .sample{display:inline-block;color:#1a1405;background:#e0b34c;border-radius:4px;padding:0 6px;font-weight:650}
+#tab-cramer .ic-state{margin:24px 20px;padding:40px 20px}
+#tab-cramer .ic-state b{font-size:15px}
+#tab-cramer .skel{background:linear-gradient(90deg,#161b25,#1d2430,#161b25);border-radius:8px;min-height:18px;margin:8px}
+#tab-cramer .ic-foot{color:#8b95a8;font-size:12px;padding:10px 20px 4px}
+#tab-cramer{--bg:#0b0d12;--panel:#12161e;--panel-2:#181d27;--line:#232a37;--line-2:#2d3545;
+  --text:#e7ecf3;--muted:#8b95a8;
+  --bull:#3ecf8e;--bear:#f06470;--mixed:#e0b34c;--joke:#b07cff;--neutral:#9aa4b5;
+  --accent:#7aa2ff;--flip:#f5c451;
+  --up-body:#2a5e4d;--up-line:#4c9a7f;--dn-body:#6e303a;--dn-line:#b35a67;}
+#tab-cramer, #tab-cramer *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#5a6578 #0e1117}
+#tab-cramer :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#tab-cramer .muted{color:var(--muted)}
+#tab-cramer .pos{color:var(--bull)}
+#tab-cramer .neg{color:var(--bear)}
+#tab-cramer .pend{color:var(--muted);font-style:italic}
+#tab-cramer .caption{color:var(--muted);font-size:12px;margin:2px 0 0}
+#tab-cramer .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0}
+#tab-cramer .seg{display:inline-flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;flex-shrink:0}
+#tab-cramer .seg button{background:var(--panel-2);border:0;color:var(--muted);padding:5px 10px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+#tab-cramer .seg button[aria-pressed=true]{background:#2a3550;color:var(--text);font-weight:600}
+#tab-cramer .seg.inv button[aria-pressed=true][data-v=inv]{background:#4a2f12;color:#ffd79a}
+#tab-cramer .btn{background:var(--panel-2);border:1px solid var(--line-2);color:var(--text);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:13px}
+#tab-cramer .ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#tab-cramer .lbl{color:var(--muted);font-size:12px}
+#tab-cramer .chips{display:flex;gap:6px;flex-wrap:wrap}
+#tab-cramer .schip{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:8px;padding:5px 10px;cursor:pointer;text-align:left;min-width:122px}
+#tab-cramer .schip .t1{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+#tab-cramer .schip .t2{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#tab-cramer .schip[aria-pressed=true]{border-color:#56627e;background:#1d2433}
+#tab-cramer .schip[aria-pressed=true].bull{box-shadow:inset 0 -2px 0 var(--bull)}
+#tab-cramer .schip[aria-pressed=true].bear{box-shadow:inset 0 -2px 0 var(--bear)}
+#tab-cramer .schip[aria-pressed=true].mixed{box-shadow:inset 0 -2px 0 var(--mixed)}
+#tab-cramer .schip[aria-pressed=true].joke{box-shadow:inset 0 -2px 0 var(--joke)}
+#tab-cramer .schip[aria-pressed=false]{opacity:.55}
+#tab-cramer .schip[aria-pressed=false] .nm{text-decoration:line-through}
+#tab-cramer .g{display:inline-block;width:12px;text-align:center;font-size:12px;line-height:1}
+#tab-cramer .g.bull{color:var(--bull)}
+#tab-cramer .g.bear{color:var(--bear)}
+#tab-cramer .g.mixed{color:var(--mixed)}
+#tab-cramer .g.joke{color:var(--joke)}
+#tab-cramer .sent{font-weight:650;white-space:nowrap}
+#tab-cramer .sent.bull{color:var(--bull)}
+#tab-cramer .sent.bear{color:var(--bear)}
+#tab-cramer .sent.mixed{color:var(--mixed)}
+#tab-cramer .chart{position:relative;width:100%}
+#tab-cramer .chart svg{display:block;width:100%;overflow:visible}
+#tab-cramer .ax text{fill:var(--muted);font-size:12px}
+#tab-cramer .grid line{stroke:#1c222d}
+#tab-cramer .mk{cursor:pointer}
+#tab-cramer .mk path{stroke:#0b0d12;stroke-width:1}
+#tab-cramer svg.hl-on .mk{opacity:.22}
+#tab-cramer svg.hl-on .mk.hl{opacity:1}
+#tab-cramer .mk.hl path{stroke:#fff;stroke-width:1.6}
+#tab-cramer .tip{position:absolute;z-index:30;pointer-events:none;background:#0e1219;border:1px solid #3a4560;border-radius:8px;padding:8px 10px;width:300px;max-width:85vw;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#tab-cramer .tip .th{display:flex;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+#tab-cramer .tip .tt{color:#dfe5ee}
+#tab-cramer .tip .tm{color:var(--muted);font-size:12px;margin-top:4px}
+#tab-cramer .cards{display:flex;flex-direction:column;gap:8px}
+#tab-cramer .card{background:var(--panel-2);border:1px solid var(--line-2);border-radius:9px;padding:9px 11px;cursor:pointer}
+#tab-cramer .card:hover{border-color:#46516a}
+#tab-cramer .card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+#tab-cramer .card .ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+#tab-cramer .card .ch .d{color:#c9d0db;font-weight:600}
+#tab-cramer .tkpill{font-size:12px;font-weight:700;color:#cfe0ff;background:#1f2a40;border:1px solid #33456a;border-radius:4px;padding:0 5px;cursor:pointer}
+#tab-cramer .card .txt{margin:6px 0;font-size:13.5px;line-height:1.45;color:#e7ecf3}
+#tab-cramer .card .ss{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12.5px;align-items:center}
+#tab-cramer .invtag{font-size:12px;border:1px dashed #6b5a35;color:#ffd79a;border-radius:4px;padding:0 5px}
+#tab-cramer .lv{display:inline-block;font-size:12px;background:#1e2533;border:1px solid #3a4560;border-radius:999px;padding:0 7px;margin-right:4px;font-variant-numeric:tabular-nums}
+#tab-cramer .moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:7px;padding-top:7px;border-top:1px solid #262e3c;font-size:12px}
+#tab-cramer .moves div{display:flex;flex-direction:column}
+#tab-cramer .moves .l{color:var(--muted)}
+#tab-cramer .moves .v{font-weight:650;font-variant-numeric:tabular-nums}
+#tab-cramer .card .cf{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--muted)}
+#tab-cramer .worked{font-size:12px;font-weight:650;border-radius:4px;padding:0 5px}
+#tab-cramer .worked.y{background:#3a2a10;color:#ffd79a}
+#tab-cramer .worked.n{background:#1c2430;color:#aab4c4}
+#tab-cramer .worked.w{color:var(--muted);font-style:italic}
+#tab-cramer .finder{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+#tab-cramer .finder select,#tab-cramer .finder input{width:100%;background:#0e1117;border:1px solid var(--line-2);border-radius:6px;padding:5px 7px;font-size:13px}
+#tab-cramer .finder input{grid-column:1/-1}
+#tab-cramer .found{font-size:12px;color:var(--muted);margin:0 0 6px}
+#tab-cramer .empty{color:var(--muted);text-align:center;padding:26px 12px;border:1px dashed var(--line-2);border-radius:9px;font-size:13px}
+#tab-cramer .empty b{color:var(--text)}
+#tab-cramer .howto{font-size:12px;color:var(--muted);margin:6px 0 0}
+#tab-cramer .howto b{color:#c9d0db;font-weight:600}
+@media (max-width:760px){
+#tab-cramer .schip{min-width:0;flex:1 1 calc(50% - 6px)}
+}
+#tab-cramer .grid-b{display:grid;grid-template-columns:220px minmax(0,1fr) 380px;gap:14px;padding:12px 20px 0;align-items:start}
+#tab-cramer .ic-panel-head{padding:12px 14px 8px}
+#tab-cramer .ic-list,#tab-cramer .postsp{position:sticky;top:calc(var(--chrome-h, 62px) + 8px);height:calc(100vh - var(--chrome-h, 62px) - 16px);display:flex;flex-direction:column}
+#tab-cramer .ic-list input[type=search]{width:100%;margin-top:8px;background:#0e1117;border:1px solid var(--line-2);color:var(--text);border-radius:6px;padding:6px 8px;font-size:13px}
+#tab-cramer .ic-tlist{overflow:auto;padding:0 6px 8px;flex:1;min-height:0}
+#tab-cramer .ic-trow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:7px 8px;cursor:pointer}
+#tab-cramer .ic-trow:hover{background:#171c26}
+#tab-cramer .ic-trow.on{background:#1a2131;border-color:#34405a}
+#tab-cramer .tsym{font-weight:700;font-size:13.5px}
+#tab-cramer .tmeta{color:var(--muted);font-size:12px}
+#tab-cramer .tchg{font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
+#tab-cramer .ibar{grid-column:1/-1;height:5px;background:#232a37;border-radius:3px;overflow:hidden;margin-top:3px}
+#tab-cramer .ibar i{display:block;height:100%;background:#e0a23c}
+#tab-cramer .icap{grid-column:1/-1;font-size:12px;color:#c9d0db}
+#tab-cramer .center{padding:12px 14px 10px}
+#tab-cramer .ic-focus-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#tab-cramer .ic-focus-head .sym{font-size:20px;font-weight:750}
+#tab-cramer .ic-focus-head .px{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+#tab-cramer .ic-fstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;margin-top:8px}
+#tab-cramer .ic-fstat .v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+#tab-cramer .ic-fstat .v small{font-size:13px;color:var(--muted);font-weight:500}
+#tab-cramer .ic-fstat .l{font-size:12px;color:var(--muted)}
+#tab-cramer .ic-fstat.hot .v{color:#ffd79a}
+#tab-cramer .ctls{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 0;align-items:center}
+#tab-cramer .chiprow{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+#tab-cramer .chiprow .chips{margin-top:6px}
+#tab-cramer .tally{margin:8px 0 4px;font-size:12.5px;color:#c9d0db}
+#tab-cramer .postsp{padding:12px}
+#tab-cramer .pscroll{overflow:auto;flex:1;min-height:0}
+#tab-cramer .more{width:100%;margin-top:8px}
+#tab-cramer .trk{padding:12px 14px;margin:14px 20px 4px}
+#tab-cramer .trk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+#tab-cramer .trk-head .ctls{margin:0}
+#tab-cramer .tscroll{overflow-x:auto;margin-top:10px}
+#tab-cramer .ttable{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:760px}
+#tab-cramer .ttable th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:7px 8px;border-bottom:1px solid var(--line-2);white-space:nowrap;cursor:pointer;user-select:none}
+#tab-cramer .ttable th:hover{color:var(--text)}
+#tab-cramer .ttable th[aria-sort=descending]::after{content:" ↓"}
+#tab-cramer .ttable th[aria-sort=ascending]::after{content:" ↑"}
+#tab-cramer .ttable th small{display:block;font-weight:400;font-size:12px}
+#tab-cramer .ttable td{padding:7px 8px;border-bottom:1px solid #1b212c;white-space:nowrap}
+#tab-cramer .ttable tbody tr{cursor:pointer}
+#tab-cramer .ttable tbody tr:hover{background:#161b25}
+#tab-cramer .ttable tr.on{background:#1a2131}
+#tab-cramer .ttable .r{text-align:right}
+#tab-cramer .wbar{display:inline-block;width:70px;height:6px;background:#232a37;border-radius:3px;overflow:hidden;vertical-align:middle;margin-left:8px}
+#tab-cramer .wbar i{display:block;height:100%;background:#e0a23c}
+#tab-cramer .tmobile{display:none}
+@media (max-width:1180px){
+#tab-cramer .grid-b{grid-template-columns:200px minmax(0,1fr) 320px}
+#tab-cramer .ic-fstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+#tab-cramer .grid-b{grid-template-columns:1fr;padding:8px 8px 0;gap:10px}
+#tab-cramer .trk{margin:10px 8px 4px}
+#tab-cramer .ic-list{display:none}
+#tab-cramer .postsp{position:static;height:auto}
+#tab-cramer .pscroll{overflow:visible}
+#tab-cramer .tmobile{display:block;padding:8px 8px 0}
+#tab-cramer .tchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+#tab-cramer .tchips button{flex:0 0 auto;background:var(--panel-2);border:1px solid var(--line-2);border-radius:999px;padding:5px 10px;font-size:13px;color:var(--text)}
+#tab-cramer .tchips button.on{border-color:var(--accent);background:#1d2740;font-weight:650}
+#tab-cramer .tmobile select{background:#0e1117;border:1px solid var(--line-2);border-radius:6px;padding:4px 6px;margin-left:6px}
+#tab-cramer .ctls .ctl{width:100%;justify-content:space-between}
+}
+#tab-cramer .ttable tfoot td{border:0;padding-top:10px;white-space:normal}
+#tab-cramer .btn.small{padding:3px 8px;font-size:12px}
+/* Inc 14.1: TradingView Lightweight Charts + live-dashboard type colors (spec §4, §7; prototype b-ticker-track-record-v2) */
+#tab-cramer{--bull:#4CAF50;--bear:#FFFFFF;--gain:#3ecf8e;--loss:#f06470}
+#tab-cramer .pos{color:var(--gain)}#tab-cramer .neg{color:var(--loss)}
+#tab-cramer .chartbox{position:relative;height:360px;margin-top:6px}
+#tab-cramer .lwc{position:absolute;inset:0}
+#tab-cramer .layers{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#tab-cramer .lay{display:inline-flex;align-items:center;gap:6px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);cursor:pointer}
+#tab-cramer .lay i{display:inline-block;width:14px;height:2px;border-radius:1px}
+#tab-cramer .lay[aria-pressed=true]{color:var(--text);border-color:#4a5672}#tab-cramer .lay[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+#tab-cramer .chartbox .tip{z-index:10}
+#tab-cramer .chartbox .empty{position:absolute;left:12px;right:66px;top:40%;background:rgba(18,22,30,.92);z-index:6}
+#tab-cramer .chartbox .empty.full{inset:0;top:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#tab-cramer .schip[aria-pressed=true].bear{box-shadow:inset 0 -2px 0 var(--bear)}
+@media (max-width:760px){#tab-cramer .chartbox{height:280px}}
+
+/* Inc 14.2: Rest of day (spec §3 same-day banner, §5 card line + five move cells) */
+#tab-cramer .ic-sameday{margin-top:8px;background:#1f1a10;border:1px solid #6b5a35;border-radius:8px;padding:6px 10px;font-size:12.5px;color:#e7ecf3;line-height:1.45}
+#tab-cramer .ic-sameday b{color:#ffd79a}
+#tab-cramer .moves.m5{grid-template-columns:repeat(5,minmax(0,1fr))}
+#tab-cramer .moves .rdc{background:#1d2433;border-radius:6px;padding:2px 5px;margin:-2px 0}
+#tab-cramer .rdl{font-size:12.5px;color:#c9d0db;margin-top:7px;padding-top:7px;border-top:1px solid #262e3c;line-height:1.45}
+#tab-cramer .rdl + .moves{border-top:0;padding-top:4px;margin-top:4px}
+@media (max-width:760px){#tab-cramer .moves.m5{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:6px}}
+
+/* Inc 14.3: bearish markers, chip and card label red (Cramer tab only; candles keep white down bodies) */
+#tab-cramer{--bear:#f06470}
+
+/* Inc 15: header (Last updated + new-post pill) and the timeframe switch (index.html .tf-switch look from v2.css) */
+#tab-cramer .ic-hdr{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:10px 20px 0}
+#tab-cramer .ic-hdr .ic-src{margin:0}
+#tab-cramer .ic-updated{color:#c9d0db;font-size:12px;white-space:nowrap}
+#tab-cramer .ic-newpill{appearance:none;border:1px solid #6b5a35;background:#1f1a10;color:#ffd79a;border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+#tab-cramer .ic-newpill:hover{border-color:#ffd79a}
+#tab-cramer .ic-newpill[hidden]{display:none}
+#tab-cramer .ic-tfrow{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:8px}
+#tab-cramer .ic-tfrow .tf-switch{margin:0}
+#tab-cramer .tf-switch button{font-size:12px}
+#tab-cramer .tf-switch button:disabled{opacity:.38;cursor:not-allowed}
+#tab-cramer .tf-switch button:disabled:hover{color:var(--muted);border-color:var(--line-2)}
+#tab-cramer .ic-tfnote{font-size:12px;color:#c9d0db}

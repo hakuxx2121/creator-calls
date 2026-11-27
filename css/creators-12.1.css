@@ -1,0 +1,92 @@
+/* Inc 12 Creators tab: round 1 option A's card style (panel cards, 15px section headers, two columns). No hit rates. */
+.cr-root { font-size: 13px; color: var(--text); }
+.cr-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; }
+.cr-pick label { font-weight: 700; }
+.cr-pick select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line-2); border-radius: 6px; padding: 5px 8px; font: inherit; max-width: 100%; }
+.cr-title { margin: 0 0 12px; font-size: 18px; font-weight: 700; }
+.cr-title span { font-size: 13px; font-weight: 400; color: var(--muted); }
+.cr-note { color: var(--muted); margin: 3px 0; }
+.cr-a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.cr-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cr-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.cr-card[hidden] { display: none; }
+.cr-card h3 { margin: 0 0 10px; font-size: 15px; }
+.cr-bio-text { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text); }
+.cr-src-btn { margin-top: 8px; background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: var(--accent); cursor: pointer; }
+.cr-src-btn::after { content: " ▸"; } .cr-src-btn[aria-expanded="true"]::after { content: " ▾"; }
+.cr-src-list { margin: 6px 0 0; padding-left: 16px; font-size: 12px; color: var(--muted); }
+.cr-src-list a { color: var(--muted); word-break: break-all; } .cr-src-list a:hover { color: var(--accent); }
+.cr-conf { list-style: none; margin-left: -16px; margin-top: 4px; color: var(--dim); }
+.cr-stocks, .cr-market-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cr-item { background: var(--panel-2); border-radius: 8px; padding: 10px 12px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cr-item-h { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cr-item-h b { font-size: 14px; }
+.cr-k { margin: 0; color: var(--muted); font-size: 12px; }
+.cr-take { all: unset; box-sizing: border-box; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  line-height: 1.45; color: var(--text); cursor: pointer; border-radius: 4px; -webkit-tap-highlight-color: transparent; }
+.cr-take[aria-expanded="true"] { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+.cr-take:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cr-take:hover { color: #fff; }
+.cr-f { margin: 2px 0 0; }
+.cr-watch { font-size: 12px; color: var(--accent); text-decoration: none; }
+.cr-watch:hover { text-decoration: underline; }
+.cr-strip { display: inline-flex; flex-wrap: wrap; gap: 2px; min-width: 0; }
+.cr-k .cr-pos { color: var(--dim, var(--muted)); }
+.cr-tile { appearance: none; -webkit-appearance: none; border: 0; padding: 0; width: 7px; height: 7px; border-radius: 1px; display: inline-block; cursor: pointer; position: relative; }
+.cr-tile::after { content: ""; position: absolute; inset: -1px; }
+.cr-tile.s-bullish { background: var(--sent-bull); }
+.cr-tile.s-bearish { background: #e7ecf3; }
+.cr-tile.s-mixed { background: var(--mixed); }
+.cr-tile.s-neutral, .cr-tile.s-unknown { background: #5f6a7d; }
+.cr-tile.is-active { box-shadow: 0 0 0 1px var(--panel-2), 0 0 0 2.5px var(--accent); z-index: 1; }
+.cr-tile:hover, .cr-tile:focus-visible { transform: scale(1.35); box-shadow: 0 0 0 1px var(--panel-2), 0 0 0 2.5px #fff; z-index: 2; outline: none; }
+.cr-tile-tip { position: fixed; z-index: 9999; pointer-events: none; max-width: 280px; background: var(--panel, #151922); border: 1px solid var(--line-2, #2b3344); border-radius: 8px; padding: 8px 10px; box-shadow: 0 10px 26px rgba(0,0,0,.55); font-size: 12px; color: var(--text, #e7ecf3); }
+.cr-tile-tip[hidden] { display: none; }
+.cr-tile-tip-h { display: flex; align-items: center; gap: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cr-tile-tip-s { margin-top: 4px; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+@media (max-width: 1100px) { .cr-stocks, .cr-market-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .cr-a { grid-template-columns: minmax(0, 1fr); }
+  .cr-stocks, .cr-market-grid { grid-template-columns: minmax(0, 1fr); }
+  .cr-card { padding: 12px; }
+}
+/* ---- Inc 12.1 mockup additions (round 1 A look) ---- */
+.cr-title span { margin-left: 6px; }
+.cr-chips, .cr-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.cr-chips { margin: 10px 0 0; }
+.cr-chip { font-size: 12px; font-weight: 600; color: #cfe0ff; background: rgba(122,162,255,.10); border: 1px solid rgba(122,162,255,.35); border-radius: 999px; padding: 2px 10px; }
+.cr-topic { font-size: 12px; color: var(--text); background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 10px; }
+.cr-topics-card h3 { margin-bottom: 8px; }
+.cr-quote { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.cr-quote q { color: var(--text); font-style: italic; }
+.cr-quote a { font-size: 12px; color: var(--accent); text-decoration: none; margin-left: 4px; white-space: nowrap; }
+.cr-feed { list-style: none; margin: 0; padding: 0; }
+.cr-feed-i { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; }
+.cr-feed-i:last-child { border-bottom: 0; }
+.cr-feed-i[hidden] { display: none; }
+.cr-feed-h { display: flex; align-items: baseline; gap: 8px; }
+.cr-date { color: var(--muted); font-size: 12px; min-width: 44px; font-variant-numeric: tabular-nums; }
+.cr-sp { flex: 1; }
+.cr-feed .cr-watch { white-space: nowrap; }
+.cr-more { margin-top: 8px; background: none; border: 1px solid var(--line-2); border-radius: 6px; color: var(--accent); font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; }
+.cr-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .cr-a > .cr-col { display: contents; }
+  #cr-bio { order: 1; } #cr-topics { order: 2; } #cr-market { order: 3; } #cr-feed { order: 4; } #cr-stocks { order: 5; }
+}
+.cr-more-row { display: flex; gap: 14px; margin-top: 8px; align-items: center; }
+.cr-fewer { background: none; border: 1px solid var(--line-2); border-radius: 6px; color: var(--accent); font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; }
+.cr-fewer:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Inc 14: speaker tags (host-only stats) */
+.cr-spk { margin: -6px 0 12px; color: var(--muted); font-size: 12.5px; }
+.cr-spk b { color: var(--text); font-variant-numeric: tabular-nums; }
+.cr-guest { margin-top: 10px; }
+.cr-guest-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.cr-guest-h b { font-size: 14px; } .cr-guest-h span { color: var(--muted); font-size: 12px; }
+.cr-guest-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cr-guest-i { background: var(--panel-2); border-radius: 8px; padding: 8px 10px; }
+.cr-guest-s { margin: 4px 0 0; line-height: 1.45; }
+.cr-guest-more summary { cursor: pointer; color: var(--accent); font-size: 12px; margin: 6px 0; }
+.spk-tag { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 4px; background: #2a303c; color: #aab3c2; font-size: 12px; line-height: 16px; font-weight: 500; vertical-align: 1px; white-space: nowrap; }
+@media (max-width: 760px) { #cr-guests { order: 6; } }

@@ -1,0 +1,118 @@
+{
+  "joinschoolofgains": {
+    "bio": "Jason Brown leads School of Gains, a trading-education community presented by Paper Gains. He and the School of Gains team host daily live streams on market levels, risk, trade breakdowns, and options strategies, and they teach a process-focused curriculum rather than trade signals. In the videos we track, he often discusses the major index ETFs and large technology stocks such as Meta, Nvidia, and Google.",
+    "sources": [
+      "https://www.youtube.com/@joinschoolofgains",
+      "https://www.school-of-gains.com/home-page",
+      "https://www.school-of-gains.com/about",
+      "https://papergains.beehiiv.com/p/sorry-some-of-you-got-the-wrong-video-here-s-last-night-s-replay"
+    ],
+    "confidence": "high"
+  },
+  "TradeBrigade": {
+    "bio": "Matt is the trader behind Trade Brigade, which describes itself as an independent research firm focused on technical analysis and risk management, not a registered investment adviser. The YouTube channel offers weekday pre-market prep and regular market updates, walking through price action, volume, and setups in stocks, options, and futures. In the videos we track, he often covers the major indexes and large-cap names such as Meta, Micron, Tesla, and Intel.",
+    "sources": [
+      "https://www.youtube.com/@TradeBrigade",
+      "https://tradebrigade.co/",
+      "https://tradebrigade.co/faq/",
+      "https://tradebrigade.co/author/tb_matt/"
+    ],
+    "confidence": "high"
+  },
+  "amitinvesting": {
+    "bio": "Amit Kukreja is a New York City-based creator who runs Amit Investing, a YouTube channel he started in 2021. He breaks down stocks, businesses, and technology, including daily market analysis, earnings reports, and longer-term research, with a focus on technology and fintech companies. In the videos we track, he often covers semiconductor and mega-cap tech names such as Nvidia, AMD, Google, and Broadcom.",
+    "sources": [
+      "https://www.youtube.com/@amitinvesting",
+      "https://courses.smeal.psu.edu/eldiginnovations/aiinnovationday/2026/03/amit-kukreja.html"
+    ],
+    "confidence": "medium"
+  },
+  "futurenvesting": {
+    "bio": "Future Investing is a creator-led channel and site that covers stocks, earnings, sectors, and market sentiment, especially companies in artificial intelligence, technology, and finance. Its host also runs public livestreams and a community discussion around that coverage. In the videos we track, the channel often discusses semiconductor and AI-related names such as Nvidia, AMD, Broadcom, and Nebius.",
+    "sources": [
+      "https://www.youtube.com/@futurenvesting",
+      "https://www.futureinvesting.pro/",
+      "https://luma.com/zk8ool0g"
+    ],
+    "confidence": "medium"
+  },
+  "StockedUp": {
+    "bio": "Mike D'Antonio is the founder and CEO of StockedUp, a stock and options education company that also builds custom trading software. The YouTube channel posts market videos throughout the trading week, covering day trading, swing trading, longer-term investing, and options. In the videos we track, he often looks at the major index ETFs and semiconductor names such as Nvidia and AMD.",
+    "sources": [
+      "https://www.youtube.com/@StockedUp",
+      "https://www.stockedup.university/why-choose-us"
+    ],
+    "confidence": "high"
+  },
+  "OptionsWithRyan": {
+    "bio": "Ryan Hildreth is the founder of Options Trading University and the host of Options With Ryan. He teaches a rules-based approach to generating income with options, especially cash-secured puts, covered calls, LEAPS, and the wheel, along with risk management and market updates. In the videos we track, he often covers Nasdaq and semiconductor names such as QQQ, SMH, and Nvidia.",
+    "sources": [
+      "https://www.youtube.com/@OptionsWithRyan",
+      "https://www.optionstradinguniversity.com/",
+      "https://www.accessnewswire.com/newsroom/en/business-and-professional-services/how-ryan-hildreth-built-options-trading-university-around-calm-c-1116393"
+    ],
+    "confidence": "high"
+  },
+  "StockswithJosh": {
+    "bio": "Josh, who goes by The Chart GOAT, runs the Stocks with Josh channel and a trading community called Chart Goat University. He is a technical trader who explains chart analysis and liquidity for newer traders, covering stocks, cryptocurrencies, options, and longer-term investing. In the videos we track, he often discusses the S&P 500, large-cap technology stocks, and Bitcoin.",
+    "sources": [
+      "https://www.youtube.com/@StockswithJosh",
+      "https://www.stockswithjosh.com/",
+      "https://www.stockswithjosh.com/crowntraders",
+      "https://www.stockswithjosh.com/contact",
+      "https://allpros.io/creator/josh-nichols"
+    ],
+    "confidence": "medium"
+  },
+  "wickedstocksofficial": {
+    "bio": "Cary Artac is the founder and chief analyst of Wicked Stocks. He started his career at the Chicago Board of Trade and later ran Artac Advisory, and he uses a price-driven technical approach based on trend channels and multiple timeframes. The channel posts daily Tesla analysis plus weekly looks at leading stocks, Bitcoin, and trading education.",
+    "sources": [
+      "https://www.youtube.com/@wickedstocksofficial",
+      "https://www.wickedstocks.com/about-us/"
+    ],
+    "confidence": "high"
+  },
+  "JosephCarlsonAfterHours": {
+    "bio": "Joseph Carlson hosts The Joseph Carlson Show, where he tracks his own portfolio in public, and founded the stock-analysis platform Qualtrim. After Hours is his looser weekly second channel on stocks, news, and money, often covering large caps like Nvidia, Microsoft, Costco, and Meta.",
+    "sources": [
+      "https://www.youtube.com/@JosephCarlsonAfterHours",
+      "https://www.qualtrim.com/",
+      "https://www.coolpeoplestories.com/joseph-carlson-qualtrim"
+    ],
+    "confidence": "high"
+  },
+  "DumbMoneyLive": {
+    "bio": "Dave Hanson, Chris Camillo, and Jordan McLain host Dumb Money Live, where they share their own investments and market views each week. They look for ideas in everyday life and in online consumer trends, and they say they do not sell courses or software. Hanson has described his own focus as public-market investing in consumer trends, technology, and the businesses that shape everyday life.",
+    "sources": [
+      "https://www.youtube.com/@DumbMoneyLive",
+      "https://dumbmoney.tv/",
+      "https://davehanson.com/"
+    ],
+    "confidence": "high"
+  },
+  "AreteTrading": {
+    "bio": "Anthony Patrick founded Arete Trading; he is a stock and futures trader who says he previously ran a long/short U.S. equity hedge fund. His channel, The Trading Floor, offers pre-market analysis and teaching built on relative strength, tape reading, and a top-down look at indexes, sectors, and stocks.",
+    "sources": [
+      "https://www.youtube.com/@AreteTrading",
+      "https://www.aretetrading.net/about-us",
+      "https://tradingstrategyguides.com/striving-for-excellence-with-anthony-patrick-ep-84/"
+    ],
+    "confidence": "high"
+  },
+  "OneOption": {
+    "bio": "Peter Stolcers founded OneOption after starting his career in the 30-year bond pit at the Chicago Board of Trade. He later worked as a senior vice president at a brokerage and as a proprietary trader, and he built the Option Stalker platform. He teaches a systematic approach to stocks and options, much of it for free, and runs a members' chat room for traders using that system.",
+    "sources": [
+      "https://www.youtube.com/@OneOption",
+      "https://oneoption.com/about/"
+    ],
+    "confidence": "high"
+  },
+  "ThePlainBagel": {
+    "bio": "Richard Coffin, a CFA charterholder and CFP professional, runs The Plain Bagel from Ottawa, where he also works as an investment analyst at WDS Investment Management. The channel posts educational videos on investing, personal finance, and economics, with the aim of helping viewers make their own decisions, and it is not affiliated with any financial institution.",
+    "sources": [
+      "https://www.youtube.com/@ThePlainBagel",
+      "https://www.theplainbagel.com/about"
+    ],
+    "confidence": "high"
+  }
+}

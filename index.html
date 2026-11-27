@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Calls · Ticker Timeline</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23151922'/%3E%3Cpath d='M3 11l3-4 3 2 4-5' stroke='%237aa2ff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/v2.css?v=inc12.1e">
+  <link rel="stylesheet" href="css/blurb.css?v=inc12.2">
+  <link rel="stylesheet" href="css/inc10.css?v=inc12.1e">
+  <link rel="stylesheet" href="css/creators-12.1.css?v=inc14">
+  <link rel="stylesheet" href="css/cramer-15.css?v=inc15">
+</head>
+<body>
+  <div id="freshness" class="freshness" hidden role="status"></div>
+  <div class="chrome" id="chrome">
+  <header class="bar">
+    <div class="brand"><span class="logo">◆</span> Creator Calls</div>
+    <nav class="tabs" role="tablist">
+      <button type="button" class="active" data-tab="timeline" role="tab" aria-selected="true">Ticker Timeline</button>
+      <button type="button" data-tab="creators" role="tab" aria-selected="false">Creators</button>
+      <button type="button" data-tab="flips" role="tab" aria-selected="false">Flips</button>
+      <button type="button" data-tab="mentions" role="tab" aria-selected="false">Mentions</button>
+      <button type="button" data-tab="reaction" role="tab" aria-selected="false">Reaction</button>
+      <button type="button" data-tab="insights" role="tab" aria-selected="false">Insights</button>
+      <button type="button" data-tab="cramer" role="tab" aria-selected="false">Inverse Cramer<span class="new">NEW</span></button>
+    </nav>
+    <div id="stamp" class="stamp"></div>
+  </header>
+
+  <section class="filters" id="filters">
+    <label>From <input type="date" id="from"></label>
+    <label>To <input type="date" id="to"></label>
+    <div class="creator-wrap channel-multi">
+      <label class="creator-label">Creator
+        <button type="button" class="btn creator-btn" id="channel-btn" aria-haspopup="true" aria-expanded="false" aria-controls="channel-menu">All creators</button>
+      </label>
+      <div id="channel-menu" class="creator-panel" hidden role="listbox" aria-label="Creators">
+        <div class="creator-actions">
+          <button type="button" class="btn" id="creator-all" data-action="all">All</button>
+          <button type="button" class="btn" id="creator-none" data-action="none">None</button>
+        </div>
+        <ul id="creator-list" class="creator-list creator-checklist"></ul>
+      </div>
+    </div>
+    <span id="creator-chip" class="creator-chip filter-chip" data-clear-creators hidden>
+      <span id="creator-chip-text"></span>
+      <button type="button" class="creator-chip-x" data-clear aria-label="Clear creator selection">✕</button>
+    </span>
+    <label>Ticker <select id="ticker"><option value="">All tickers</option></select></label>
+    <label>Sentiment
+      <select id="sentiment">
+        <option value="">Any</option>
+        <option value="bullish">▲ Bullish</option>
+        <option value="bearish">▼ Bearish</option>
+        <option value="mixed">◆ Mixed</option>
+        <option value="neutral">● Neutral</option>
+      </select>
+    </label>
+    <div class="seg" role="group" aria-label="Return basis" title="vs SPY removes the whole market's move over the same days, so you see what the stock did on its own.">
+      <button type="button" id="basis-raw" class="on" aria-pressed="true">Raw</button>
+      <button type="button" id="basis-spy" aria-pressed="false">vs SPY</button>
+    </div>
+    <div class="hold-wrap">
+      <button type="button" class="btn" id="holdings" aria-pressed="false" aria-expanded="false" aria-controls="holdings-panel">★ My holdings</button>
+      <div id="holdings-panel" class="hold-panel" hidden>
+        <label class="hold-filter"><input type="checkbox" id="holdings-filter"> Show only my holdings</label>
+        <ul id="holdings-list" class="hold-list"></ul>
+        <form id="holdings-add" class="hold-add">
+          <input id="holdings-input" type="text" maxlength="16" placeholder="Add ticker" aria-label="Add ticker" autocomplete="off" spellcheck="false">
+          <button type="submit" class="btn">Add</button>
+        </form>
+        <button type="button" class="btn hold-reset" id="holdings-reset">Clear list</button>
+      </div>
+    </div>
+    <button type="button" class="btn" id="reset">Reset</button>
+  </section>
+  </div>
+
+  <p id="status" class="status" hidden></p>
+
+  <!-- TIMELINE -->
+  <main id="tab-timeline" class="tab-panel active">
+    <div class="tl-grid">
+      <aside class="panel tl-list">
+        <div class="panel-head">
+          <h2>Tickers</h2>
+          <p class="caption">Most-mentioned first. Bar = bullish vs bearish calls. % = last 5 sessions.</p>
+          <input type="search" id="tsearch" placeholder="Find ticker…" aria-label="Find ticker">
+        </div>
+        <div id="tlist" class="tlist"></div>
+      </aside>
+
+      <div class="tl-mid">
+      <section class="panel tl-center">
+        <div class="focus-bar">
+          <div id="focus-head" class="focus-head"></div>
+          <div class="focus-side">
+          <div id="focus-stats" class="fstats"></div>
+          <div class="chart-tools" id="chart-tools">
+        <div class="tf-switch" id="tf-switch" role="group" aria-label="Chart timeframe">
+          <button type="button" data-tf="D" aria-pressed="true">D</button>
+          <button type="button" data-tf="W" aria-pressed="false">W</button>
+          <button type="button" data-tf="M" aria-pressed="false">M</button>
+        </div>
+        <div class="legend legend-proto legend-a" id="chart-legend" role="group" aria-label="Chart layers">
+          <div class="legend-row legend-row-price">
+            <button type="button" class="leg-btn" data-layer="candles" aria-pressed="true" aria-label="Price (candles)" title="Price (candles)">
+              <svg class="leg-ico leg-ico-candles" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true" focusable="false">
+                <path d="M6.5 1.5 V14.5" stroke="#4CAF50" stroke-width="1"/>
+                <rect x="3.5" y="4.5" width="6" height="6" fill="rgba(76,175,80,0.5)" stroke="#4CAF50" stroke-width="1"/>
+                <path d="M15.5 1.5 V14.5" stroke="#FFFFFF" stroke-width="1"/>
+                <rect x="12.5" y="5.5" width="6" height="5" fill="rgba(255,255,255,0.5)" stroke="#FFFFFF" stroke-width="1"/>
+              </svg>
+              <span class="leg-label">Price</span>
+            </button>
+            <button type="button" class="leg-btn" data-layer="s20" aria-pressed="true" aria-label="20-day average" title="20-day average">
+              <svg class="leg-ico leg-ico-sma" width="16" height="8" viewBox="0 0 16 8" fill="none" aria-hidden="true" focusable="false"><path d="M1 4 H15" stroke="#4ea1ff" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="leg-label">20D</span>
+            </button>
+            <button type="button" class="leg-btn" data-layer="s50" aria-pressed="true" aria-label="50-day average" title="50-day average">
+              <svg class="leg-ico leg-ico-sma" width="16" height="8" viewBox="0 0 16 8" fill="none" aria-hidden="true" focusable="false"><path d="M1 4 H15" stroke="#b07cff" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="leg-label">50D</span>
+            </button>
+          </div>
+          <div class="legend-row legend-row-calls">
+            <button type="button" class="leg-btn" data-layer="bullish" aria-pressed="true" aria-label="Bullish calls" title="Bullish calls">
+              <svg class="leg-ico leg-ico-mark" width="14" height="14" viewBox="-10 -13 20 14" aria-hidden="true" focusable="false"><path d="M 0 -12 L -8.64 -5.4 L -3.36 -5.4 L -3.36 0 L 3.36 0 L 3.36 -5.4 L 8.64 -5.4 Z" fill="#4CAF50"/></svg>
+              <span class="leg-label">Bullish</span>
+            </button>
+            <button type="button" class="leg-btn" data-layer="bearish" aria-pressed="true" aria-label="Bearish calls" title="Bearish calls">
+              <svg class="leg-ico leg-ico-mark" width="14" height="14" viewBox="-10 -1 20 14" aria-hidden="true" focusable="false"><path d="M 0 12 L -8.64 5.4 L -3.36 5.4 L -3.36 0 L 3.36 0 L 3.36 5.4 L 8.64 5.4 Z" fill="#FFFFFF" stroke="#0e1117" stroke-width="1"/></svg>
+              <span class="leg-label">Bearish</span>
+            </button>
+            <button type="button" class="leg-btn" data-layer="mixed" aria-pressed="true" aria-label="Mixed calls" title="Mixed calls">
+              <svg class="leg-ico leg-ico-mark" width="14" height="14" viewBox="-8 -8 16 16" aria-hidden="true" focusable="false"><path d="M 0 -6 L 6 0 L 0 6 L -6 0 Z" fill="#e0b34c"/></svg>
+              <span class="leg-label">Mixed</span>
+            </button>
+            <button type="button" class="leg-btn" data-layer="flip" aria-pressed="true" aria-label="Flips" title="Flips">
+              <svg class="leg-ico leg-ico-flip" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5" stroke="#f5c451" stroke-width="2"/></svg>
+              <span class="leg-label">Flip</span>
+            </button>
+          </div>
+        </div>
+        </div>
+          </div>
+        </div>
+        <div class="chart-area" id="chart-area"><div id="chart" class="chart-wrap"><div id="chart-empty" class="chart-empty" hidden role="status"></div><svg id="chart-overlay" class="overlay"></svg><div id="call-pop" class="call-pop" hidden role="dialog" aria-label="Calls"></div></div></div>
+        <p id="chart-note" class="caption"></p>
+      </section>
+      <section class="panel tl-blurb" id="blurb-panel" aria-label="Creator calls">
+        <div id="blurb-strip" class="blurb-strip">
+        <div class="lanes-head">
+          <h3>Who called it, and when they flipped</h3>
+          <p class="lane-legend" id="lane-legend">
+            <span class="g bull">▲ bullish</span>
+            <span class="g bear">▼ bearish</span>
+            <span class="g mixed">◆ mixed</span>
+            <span class="g neutral">● neutral</span>
+            <span><i class="ring"></i>flip</span>
+          </p>
+          <details class="lane-help">
+            <summary>What do the tags mean?</summary>
+            <p class="caption" id="flip-def-short"></p>
+          </details>
+        </div>
+        <div id="lanes" class="lanes"><svg id="lanes-svg"></svg><div id="lane-axis" class="lane-axis"><svg id="lane-axis-svg"></svg></div><div id="lane-tip" class="lane-tip" hidden role="tooltip"></div></div>
+        </div>
+        <div id="day-panel" class="day-panel" hidden aria-live="polite"></div>
+        <div id="blurb-split" class="blurb-split">
+          <aside id="blurb-list-col" class="blurb-list-col" hidden>
+            <h3 id="blurb-list-title">Calls</h3>
+            <div id="blurb-list" class="blurb-list" role="list"></div>
+          </aside>
+          <div id="blurb-body" class="blurb-body"></div>
+        </div>
+      </section>
+      </div>
+
+      <aside class="panel tl-calls">
+        <div class="panel-head">
+          <h2 id="calls-title">Calls</h2>
+          <div id="calls-creators" class="calls-creators"></div>
+          <p class="caption">Returns start at the next session’s open after the video. vs SPY = to-date return minus the market’s (SPY) move over the same days. MA = price above ▲ or below ▼ its 20/50-day average when the call was made. Measurement only.</p>
+        </div>
+        <div class="table-scroll-wrap" id="calls-scroll-wrap">
+          <div class="table-scroll calls-scroll" id="calls-scroll">
+            <table class="calls">
+              <thead><tr><th>Date</th><th>Creator</th><th>Call</th><th class="r">1D</th><th class="r">5D</th><th class="r">To date</th><th class="r">vs SPY</th><th>MA 20/50</th></tr></thead>
+              <tbody id="calls-body"></tbody>
+            </table>
+          </div>
+          <div class="scroll-cue" id="calls-scroll-cue" hidden>scroll →</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- CREATORS / SCORECARD -->
+  <main id="tab-creators" class="tab-panel">
+    <div id="cr-root" class="cr-root"></div>
+  </main>
+
+  <!-- FLIPS -->
+  <main id="tab-flips" class="tab-panel">
+    <p class="note" id="flip-def"></p>
+    <div class="kpi" id="flip-kpis"></div>
+    <article class="panel">
+      <div class="table-head"><h2>Flips</h2><p class="caption" id="flip-count"></p></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Date</th><th>Creator</th><th>Ticker</th><th>Change</th><th>Prev call</th><th class="r" id="th-prior">Before</th><th class="r" id="th-fwd">After</th><th>Tag</th><th>1D / 5D after the flip</th><th>Video</th></tr></thead>
+          <tbody id="flip-body"></tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <!-- MENTIONS -->
+  <main id="tab-mentions" class="tab-panel">
+    <div class="two">
+      <article class="panel"><h2>Top tickers</h2><p class="caption" id="cap-tickers">Mention count, split by sentiment</p><div class="chart-box tall"><canvas id="chart-tickers"></canvas></div></article>
+      <article class="panel"><h2>Sentiment by creator</h2><p class="caption">Split of mentions on each channel</p><div class="chart-box tall"><canvas id="chart-channels"></canvas></div></article>
+    </div>
+    <article class="panel"><h2>Mentions over time</h2><p class="caption">Daily counts. Gaps are days with no mentions.</p><div class="chart-box"><canvas id="chart-time"></canvas></div></article>
+    <article class="panel">
+      <div class="table-head"><h2>Mentions</h2><p class="caption" id="table-count"></p></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th data-sort="date">Date</th><th data-sort="channel">Creator</th><th data-sort="ticker">Ticker</th><th data-sort="sentiment">Sentiment</th><th data-sort="price_talk">Price talk</th><th data-sort="summary">Summary</th><th>Video</th></tr></thead>
+          <tbody id="mentions-body"></tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <!-- REACTION -->
+  <main id="tab-reaction" class="tab-panel">
+    <p class="note">Same-session moves are excluded. “Reaction” is the return from the next session’s open to that session’s close, grouped by the sentiment in the video. <span id="react-basis"></span></p>
+    <div class="kpi" id="react-kpis"></div>
+    <div class="two">
+      <article class="panel"><h2>Average next-session return</h2><p class="caption">By sentiment of the mention</p><div class="chart-box"><canvas id="chart-react-mean"></canvas></div></article>
+      <article class="panel"><h2>Share of next sessions that were up</h2><p class="caption">Fraction of reactions above zero</p><div class="chart-box"><canvas id="chart-react-pos"></canvas></div></article>
+    </div>
+  </main>
+
+  <!-- INSIGHTS -->
+  <main id="tab-insights" class="tab-panel">
+    <p class="note" id="insights-disclaimer">Each card is one test: one chart and one sentence, sorted by strength of evidence. A low p-value is not proof, and nothing here is a cause-and-effect claim.</p>
+    <p class="caption ins-key">n = how many calls the test used. p = the chance of seeing a gap this big by luck alone if there were no real pattern (lower = less likely luck). “Could be chance” means luck explains it fine. Insights use all data and ignore the filters above.</p>
+    <div id="insights-list" class="insight-list"></div>
+  </main>
+
+  <!-- INVERSE CRAMER (Inc 14, Inc 15; js/cramer-15.js fills it) -->
+  <main id="tab-cramer" class="tab-panel" aria-label="Inverse Cramer"></main>
+
+  <footer class="foot">
+    Not trading advice: calls are what creators said, and hit rates (where shown) measure past calls only. Prices: Yahoo daily bars cached in prices.json (today's bar updates live every 60s during regular market hours); missing prices stay missing.
+    Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noreferrer">TradingView Lightweight Charts™</a> (Apache-2.0, see vendor/lightweight-charts/NOTICE) and Chart.js.
+  </footer>
+
+  <script src="js/config.js?v=inc9b"></script>
+  <script src="js/freshness.js?v=inc9b"></script>
+  <script src="vendor/chart.umd.min.js?v=inc9b"></script>
+  <script src="vendor/lightweight-charts/lightweight-charts.standalone.production.js?v=inc9b"></script>
+  <script src="js/speaker-14.js?v=inc14"></script>
+  <script src="js/creators-12.1.js?v=inc14"></script>
+  <script src="js/cramer-15.js?v=inc15"></script>
+  <script src="js/v2.js?v=inc14"></script>
+</body>
+</html>

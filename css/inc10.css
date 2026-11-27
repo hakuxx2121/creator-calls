@@ -1,0 +1,119 @@
+/* Increment 10: bigger chart, controls in the header strip, even panel gaps, tiny crosshair labels. */
+
+/* Header strip: row 1 = title + timeframe; row 2 = one-line stats; row 3 = legend chips. */
+.focus-bar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 10px; align-items: center; margin-bottom: 4px; }
+.focus-bar .focus-head { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; }
+.focus-side, .chart-tools { display: contents; }
+.focus-bar .tf-switch { grid-column: 2; grid-row: 1; justify-self: end; margin: 0; gap: 3px; flex-wrap: nowrap; }
+.focus-bar .fstats { grid-column: 1 / -1; grid-row: 2; justify-self: start; width: auto; margin: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.focus-bar .legend-proto { grid-column: 1 / -1; grid-row: 3; margin: 0; gap: 3px; flex-wrap: wrap; }
+.fstat { display: flex; align-items: baseline; gap: 3px; }
+.fstat .v { font-size: 12px; }
+.fstat .l { display: none; }
+.fstat::after { content: attr(data-s); font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.focus-bar .legend-proto .leg-btn { padding: 1px 6px 1px 4px; gap: 3px; font-size: 10.5px; height: 20px; }
+.focus-bar .legend-proto .leg-ico { transform: scale(.85); }
+.focus-bar .tf-switch button { padding: 1px 7px; font-size: 10.5px; height: 20px; }
+
+.chart-area { position: relative; min-height: 0; }
+.tl-center .chart-area .chart-wrap { height: 100%; }
+
+/* Missing / failed intraday note sits inside the plot (I9-AC-09). */
+.chart-empty { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 4; max-width: 80%;
+  background: #181d27; border: 1px solid var(--line-2); color: var(--muted); font-size: 12.5px; padding: 6px 10px; border-radius: 6px; text-align: center; pointer-events: none; }
+.chart-empty[hidden] { display: none; }
+
+/* Tiny crosshair labels: one line, 11px, <=4px padding. */
+.xh-lab { position: absolute; z-index: 5; pointer-events: none; font: 600 11px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: 2px 4px; background: #232a37; color: #e9edf5; border-radius: 3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xh-lab[hidden] { display: none; }
+
+/* Small selected-marker box instead of the 36px ring. */
+#chart-overlay .chart-mark-sel { fill: none; stroke: none; pointer-events: none; }
+#chart-overlay .chart-mark.is-selected .chart-mark-sel { fill: rgba(122,162,255,.18); stroke: #7aa2ff; stroke-width: 1; }
+#chart-overlay .chart-mark.is-selected .chart-mark-hit { stroke: none; fill: transparent; }
+
+/* Compact multi-creator popover. */
+.call-pop { min-width: 0; max-width: min(260px, calc(100vw - 16px)); padding: 4px 6px; font-size: 11px; }
+.call-pop-row { padding: 3px 0; gap: 8px; }
+
+/* D2 panel fills what's left; its lists scroll inside. */
+.tl-blurb { display: flex; flex-direction: column; min-height: 0; }
+.tl-blurb .blurb-split { flex: 1 1 auto; min-height: 0; }
+.tl-blurb .blurb-list, .tl-blurb .blurb-body { max-height: none; }
+
+/* Desktop: three equal-height columns with equal 12px gaps. */
+@media (min-width: 1301px) {
+  .tl-grid { gap: 12px; align-items: stretch; }
+  /* Sticky columns below #chrome. Grid row is taller than the columns so sticky's grid-area
+     constraint has room (padding on the grid does not enlarge a grid item's sticky CB). */
+  .tl-grid { grid-template-rows: calc(2 * (100vh - var(--chrome-h, 110px))); align-items: start; }
+  .tl-list, .tl-calls, .tl-mid { position: sticky; top: var(--chrome-h, 110px); height: max(620px, calc(100vh - var(--chrome-h, 110px) - 14px)); max-height: none; align-self: start; }
+  .tl-mid { gap: 12px; }
+  .tl-center { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  .tl-center .chart-area { flex: 1 1 auto; }
+  .tl-blurb { flex: 0 0 auto; height: 29%; overflow: hidden; }
+  .tl-blurb .blurb-list-col, .tl-blurb .blurb-body { overflow: auto; }
+  .tl-blurb .blurb-split.is-split .blurb-list-col { min-height: 0; }
+}
+@media (max-width: 1300px) {
+  .tl-grid { gap: 12px; }
+  .tl-center .chart-area { height: 440px; }
+}
+@media (max-width: 900px) {
+  .tl-grid, .tl-mid { gap: 12px; }
+  .focus-bar { grid-template-columns: minmax(0,1fr); }
+  .focus-bar .tf-switch { grid-column: 1; grid-row: 2; justify-self: start; }
+  .focus-bar .legend-proto { grid-column: 1; grid-row: 3; }
+  .focus-bar .fstats { grid-column: 1; grid-row: 4; }
+  .tl-blurb .blurb-list, .tl-blurb .blurb-body { max-height: 200px; }
+}
+
+/* Inc 10.1: "What was said that day" panel replaces the multi-creator strip. Same panel size as inc10; scrolls inside. */
+.day-panel { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; overflow: hidden; }
+.day-panel[hidden] { display: none; }
+.day-title { flex: none; font-size: 12.5px; font-weight: 700; color: var(--text); margin: 0 0 4px; }
+.day-head { flex: none; }
+.day-head h3 { margin: 0; font-size: 14px; }
+.day-sub { margin: 2px 0 6px; font-size: 12px; color: var(--muted); }
+.day-scroll { overflow: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; }
+.day-table { font-size: 12px; width: 100%; }
+.day-table th { font-size: 11px; position: sticky; top: 0; background: var(--panel, #131925); z-index: 1; }
+.day-table td { white-space: nowrap; vertical-align: top; }
+.day-table td.ch { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+.day-table th.r, .day-table td.r { text-align: right; }
+.day-table tr.day-row td { border-bottom: 0; }
+.day-table tr.day-sum td { white-space: normal; color: var(--muted); font-size: 11.5px; padding-top: 0; border-bottom: 1px solid var(--line); }
+.day-lv { display: block; }
+.day-key { flex: none; margin: 4px 0 0; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1300px) {
+  .tl-blurb:has(> .day-panel:not([hidden])) { height: 270px; overflow: hidden; }
+}
+@media (max-width: 900px) {
+  .day-table thead { display: none; }
+  .day-table tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 6px 0 0; }
+  .day-table td { border: 0; padding: 0; white-space: normal; }
+  .day-table td.ch { max-width: none; font-weight: 700; }
+  .day-table td:empty { display: none; }
+  .day-table td[data-k]::before { content: attr(data-k) ": "; color: var(--muted); font-size: 11px; }
+  .day-table td[data-k="Levels"] { flex-basis: 100%; }
+  .day-table td[data-k="Levels"] .day-lv { display: inline; margin-right: 8px; }
+  .day-table tr.day-sum { padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  .day-table tr.day-sum td:first-child { display: none; }
+  .day-key { display: none; }
+}
+/* Inc 10.1: flip rings are drawn only; clicks go to the candle or to a marker's own hit box. */
+.overlay .chart-flip-ring { pointer-events: none; }
+/* Inc 10.2: compact panel A: one short header line; rows = creator (video link), call, blurb. */
+.day-line { flex: none; margin: 0 0 4px; font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-compact { font-size: 12px; }
+.day-compact td { padding: 3px 8px 3px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+.day-compact td.ch { white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.day-compact td.cl { white-space: nowrap; }
+.day-compact td.bl { white-space: normal; color: var(--muted); line-height: 1.35; width: 100%; }
+@media (max-width: 900px) {
+  .day-line { white-space: normal; }
+  .day-compact tr { display: flex; flex-wrap: wrap; gap: 0 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .day-compact td { border: 0; padding: 0; }
+  .day-compact td.bl { flex-basis: 100%; }
+}
