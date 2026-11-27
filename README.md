@@ -15,7 +15,7 @@ Built by Naman with his Grok Bot agents.
 
 ## Data notes
 
-- **Snapshot.** The data is a fixed snapshot taken on Nov 27, 2026. It is not updated automatically.
+- **Snapshot.** The data is republished every night at about 2:45 AM ET, right after the overnight rebuild, so prices go through the most recent trading day's close. The header shows the exact "prices through" date.
 - **Prices.** Prices are daily bars from Yahoo Finance, shown for information only.
 - **Creator content.** Call summaries, quotes, and snippets link back to the original public YouTube videos. All rights to that content stay with the creators.
 - **Not financial advice.** Nothing here is a trading recommendation, and past hit rates don't predict future results.
