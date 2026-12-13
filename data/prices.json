@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T01:52:33-05:00",
+  "generated_at": "2026-12-13T01:54:02-05:00",
   "source": "yahoo v8 chart (prices); yfinance (sector, earnings_dates)",
   "range": "1y",
   "symbol_map": {
@@ -65,8 +65,8 @@
     "tickers_requested": 575,
     "bars_ok": 565,
     "bars_failed": 10,
-    "bars_fetched_this_run": 565,
-    "bars_reused": 0,
+    "bars_fetched_this_run": 3,
+    "bars_reused": 562,
     "with_sector": 482,
     "with_earnings": 475
   },
@@ -1129132,7 +1129132,7 @@
         "2027-02-18"
       ],
       "fundamentals_checked": true,
-      "fetched_at": "2026-12-12T01:52:05-05:00"
+      "fetched_at": "2026-12-13T01:53:43-05:00"
     },
     "AVAV": {
       "yahoo": "AVAV",
@@ -1130010,7 +1130010,7 @@
         "2027-02-24"
       ],
       "fundamentals_checked": true,
-      "fetched_at": "2026-12-12T01:52:05-05:00"
+      "fetched_at": "2026-12-13T01:53:43-05:00"
     },
     "W": {
       "yahoo": "W",
@@ -1131117,7 +1131117,7 @@
         "2026-11-05"
       ],
       "fundamentals_checked": true,
-      "fetched_at": "2026-12-12T01:52:05-05:00"
+      "fetched_at": "2026-12-13T01:53:43-05:00"
     },
     "EFX": {
       "yahoo": "EFX",
