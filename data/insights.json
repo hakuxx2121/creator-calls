@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T07:28:31+00:00",
-  "scores_generated_at": "2026-12-28T07:26:23+00:00",
-  "prices_generated_at": "2026-12-28T07:26:19+00:00",
+  "generated_at": "2026-12-29T07:22:03+00:00",
+  "scores_generated_at": "2026-12-29T07:19:53+00:00",
+  "prices_generated_at": "2026-12-29T07:19:49+00:00",
   "assumptions": [
     "Directional calls are bullish or bearish mentions; mixed and neutral are not scored for hit rate.",
     "Returns start at the next trading day's open after the video date (upload time is unknown); same-day moves are excluded.",
@@ -24,17 +24,17 @@
   "summary": {
     "mentions": 12208,
     "directional": 8341,
-    "n_5d": 7772,
-    "hit_rate_5d": 0.4701492537313433,
-    "n_1d": 8131,
-    "hit_rate_1d": 0.5080555897183618,
-    "n_5d_spy": 7667,
-    "hit_rate_5d_spy": 0.4521977305334551,
-    "pending_5d": 549,
-    "pending_1d": 190,
+    "n_5d": 7887,
+    "hit_rate_5d": 0.4705211106884747,
+    "n_1d": 8320,
+    "hit_rate_1d": 0.5085336538461539,
+    "n_5d_spy": 7775,
+    "hit_rate_5d_spy": 0.4519614147909968,
+    "pending_5d": 434,
+    "pending_1d": 1,
     "no_price": 25,
     "flips": 1719,
-    "chase_calls": 2211
+    "chase_calls": 2195
   },
   "n_findings": 11,
   "n_significant": 4,
@@ -285,19 +285,82 @@
       "rank": 1
     },
     {
-      "id": "weekday",
-      "title": "Video weekday",
-      "test_id": 8,
-      "n": 7772,
-      "extra_n": null,
+      "id": "consensus",
+      "title": "Consensus vs contrarian",
+      "test_id": 1,
+      "n": 2817,
+      "extra_n": {
+        "consensus": 2337,
+        "contrarian": 480
+      },
       "too_few": false,
       "significant": true,
       "p_value": 0.0001,
-      "test_name": "permutation test of 5d hit rate for each weekday vs the others (most extreme p reported); posting lag not available as a separate date",
-      "sentence": "5d hit rate by video weekday was Monday 48% (n=1701), Tuesday 42% (n=1409), Wednesday 48% (n=1800), Thursday 46% (n=983), Friday 53% (n=639), Saturday 48% (n=620), Sunday 48% (n=620); a separate calendar 'call date' is not in the data \u2014 mentions use the video date, and the timestamp is seconds into the video, not a posting lag; Tuesday stood out vs the other days (p=0.00), which could still be a calendar fluke and is not a reason to trade a weekday.",
+      "test_name": "permutation test of 5d hit-rate difference (consensus vs contrarian); 7-day window, \u22653 creators, \u22652/3 agreement",
+      "sentence": "Over this short sample, when at least three creators agreed on a ticker over 7 days, those consensus 5d calls hit 44% (n=2337); contrarian calls in those windows hit 55% (n=480); the gap is unlikely under a shuffle of the same outcomes (p=0.00), but this is not evidence that agreement causes the result. All directional 5d calls hit 47% (n=7887).",
       "flag": null,
       "horizon": "5d",
-      "strength": 3.942,
+      "strength": 3.9376,
+      "chart": {
+        "type": "bar",
+        "labels": [
+          "Consensus",
+          "Contrarian",
+          "All directional"
+        ],
+        "datasets": [
+          {
+            "label": "5d hit rate",
+            "values": [
+              0.4416,
+              0.5479,
+              0.4705
+            ],
+            "colors": [
+              "#3ecf8e",
+              "#f06470",
+              "#7f8b9c"
+            ]
+          }
+        ],
+        "y_format": "percent",
+        "n_labels": [
+          2337,
+          480,
+          7887
+        ]
+      },
+      "stats": {
+        "consensus": {
+          "n": 2337,
+          "hit_rate": 0.441591784338896
+        },
+        "contrarian": {
+          "n": 480,
+          "hit_rate": 0.5479166666666667
+        },
+        "all": {
+          "n": 7887,
+          "hit_rate": 0.4705211106884747
+        },
+        "diff": -0.10632488232777071
+      },
+      "rank": 2
+    },
+    {
+      "id": "weekday",
+      "title": "Video weekday",
+      "test_id": 8,
+      "n": 7887,
+      "extra_n": null,
+      "too_few": false,
+      "significant": true,
+      "p_value": 0.0002,
+      "test_name": "permutation test of 5d hit rate for each weekday vs the others (most extreme p reported); posting lag not available as a separate date",
+      "sentence": "5d hit rate by video weekday was Monday 48% (n=1704), Tuesday 42% (n=1412), Wednesday 48% (n=1800), Thursday 46% (n=984), Friday 53% (n=677), Saturday 48% (n=678), Sunday 49% (n=632); a separate calendar 'call date' is not in the data \u2014 mentions use the video date, and the timestamp is seconds into the video, not a posting lag; Tuesday stood out vs the other days (p=0.00), which could still be a calendar fluke and is not a reason to trade a weekday.",
+      "flag": null,
+      "horizon": "5d",
+      "strength": 3.6411,
       "chart": {
         "type": "bar",
         "labels": [
@@ -313,13 +376,13 @@
           {
             "label": "5d hit rate",
             "values": [
-              0.4791,
-              0.4216,
+              0.4783,
+              0.4228,
               0.4767,
-              0.4598,
-              0.5321,
-              0.4758,
-              0.4839
+              0.4593,
+              0.5288,
+              0.4779,
+              0.4858
             ],
             "colors": [
               "#7aa2ff",
@@ -334,109 +397,46 @@
         ],
         "y_format": "percent",
         "n_labels": [
-          1701,
-          1409,
+          1704,
+          1412,
           1800,
-          983,
-          639,
-          620,
-          620
+          984,
+          677,
+          678,
+          632
         ]
       },
       "stats": {
         "by_weekday": {
           "Monday": {
-            "n": 1701,
-            "hit_rate": 0.479129923574368
+            "n": 1704,
+            "hit_rate": 0.4782863849765258
           },
           "Tuesday": {
-            "n": 1409,
-            "hit_rate": 0.42157558552164653
+            "n": 1412,
+            "hit_rate": 0.4228045325779037
           },
           "Wednesday": {
             "n": 1800,
             "hit_rate": 0.4766666666666667
           },
           "Thursday": {
-            "n": 983,
-            "hit_rate": 0.4598168870803662
+            "n": 984,
+            "hit_rate": 0.45934959349593496
           },
           "Friday": {
-            "n": 639,
-            "hit_rate": 0.5320813771517997
+            "n": 677,
+            "hit_rate": 0.5288035450516987
           },
           "Saturday": {
-            "n": 620,
-            "hit_rate": 0.47580645161290325
+            "n": 678,
+            "hit_rate": 0.4778761061946903
           },
           "Sunday": {
-            "n": 620,
-            "hit_rate": 0.4838709677419355
+            "n": 632,
+            "hit_rate": 0.48575949367088606
           }
         }
-      },
-      "rank": 2
-    },
-    {
-      "id": "consensus",
-      "title": "Consensus vs contrarian",
-      "test_id": 1,
-      "n": 2773,
-      "extra_n": {
-        "consensus": 2305,
-        "contrarian": 468
-      },
-      "too_few": false,
-      "significant": true,
-      "p_value": 0.0001,
-      "test_name": "permutation test of 5d hit-rate difference (consensus vs contrarian); 7-day window, \u22653 creators, \u22652/3 agreement",
-      "sentence": "Over this short sample, when at least three creators agreed on a ticker over 7 days, those consensus 5d calls hit 44% (n=2305); contrarian calls in those windows hit 54% (n=468); the gap is unlikely under a shuffle of the same outcomes (p=0.00), but this is not evidence that agreement causes the result. All directional 5d calls hit 47% (n=7772).",
-      "flag": null,
-      "horizon": "5d",
-      "strength": 3.9376,
-      "chart": {
-        "type": "bar",
-        "labels": [
-          "Consensus",
-          "Contrarian",
-          "All directional"
-        ],
-        "datasets": [
-          {
-            "label": "5d hit rate",
-            "values": [
-              0.4421,
-              0.5449,
-              0.4701
-            ],
-            "colors": [
-              "#3ecf8e",
-              "#f06470",
-              "#7f8b9c"
-            ]
-          }
-        ],
-        "y_format": "percent",
-        "n_labels": [
-          2305,
-          468,
-          7772
-        ]
-      },
-      "stats": {
-        "consensus": {
-          "n": 2305,
-          "hit_rate": 0.4420824295010846
-        },
-        "contrarian": {
-          "n": 468,
-          "hit_rate": 0.5448717948717948
-        },
-        "all": {
-          "n": 7772,
-          "hit_rate": 0.4701492537313433
-        },
-        "diff": -0.1027893653707102
       },
       "rank": 3
     },
@@ -444,51 +444,51 @@
       "id": "creator_best",
       "title": "Per-creator hit rates, tickers, and sectors",
       "test_id": 10,
-      "n": 7772,
+      "n": 7887,
       "extra_n": null,
       "too_few": false,
       "significant": true,
-      "p_value": 0.004,
+      "p_value": 0.0077,
       "test_name": "binomial test of each creator's 5d hit rate vs 50%; ticker and sector slices only highlighted when n\u226510; sector from yfinance when available",
-      "sentence": "among creators with at least 10 scored 5d calls, joinschoolofgains had the highest hit rate at 51% (n=871, p=0.73 vs 50%) and wickedstocksofficial the lowest at 40% (n=133, p=0.02); at the creator-ticker level, TradeBrigade on JPM was best at 91% (n=11); the strongest creator-sector slice with enough calls was DumbMoneyLive in Technology at 64% (n=39); at least one creator's rate is unlikely under a 50% coin-flip even after a Bonferroni adjustment for 13 creators (adjusted p=0.00), which is still not a ranking of skill.",
+      "sentence": "among creators with at least 10 scored 5d calls, joinschoolofgains had the highest hit rate at 51% (n=872, p=0.76 vs 50%) and wickedstocksofficial the lowest at 40% (n=133, p=0.02); at the creator-ticker level, TradeBrigade on JPM was best at 91% (n=11); the strongest creator-sector slice with enough calls was DumbMoneyLive in Technology at 64% (n=39); at least one creator's rate is unlikely under a 50% coin-flip even after a Bonferroni adjustment for 13 creators (adjusted p=0.01), which is still not a ranking of skill.",
       "flag": null,
       "horizon": "5d",
-      "strength": 2.4417,
+      "strength": 2.1506,
       "chart": {
         "type": "bar",
         "labels": [
           "joinschoolofgains",
           "JosephCarlsonAfterHours",
-          "futurenvesting",
-          "TradeBrigade",
           "StockswithJosh",
+          "TradeBrigade",
+          "futurenvesting",
           "DumbMoneyLive",
-          "StockedUp",
           "AreteTrading",
+          "StockedUp",
           "OneOption",
           "amitinvesting",
-          "ThePlainBagel",
-          "Technical Tuesday",
           "OptionsWithRyan",
+          "Technical Tuesday",
+          "ThePlainBagel",
           "wickedstocksofficial"
         ],
         "datasets": [
           {
             "label": "5d hit rate",
             "values": [
-              0.5063,
+              0.5057,
               0.5029,
-              0.491,
-              0.4898,
               0.4886,
+              0.4871,
+              0.4851,
               0.4681,
-              0.4632,
-              0.4555,
-              0.4535,
-              0.4523,
+              0.4642,
+              0.4635,
+              0.457,
+              0.4485,
+              0.4308,
+              0.4299,
               0.4286,
-              0.4281,
-              0.427,
               0.3985
             ],
             "colors": [
@@ -511,19 +511,19 @@
         ],
         "y_format": "percent",
         "n_labels": [
-          871,
+          872,
           509,
-          391,
-          976,
           612,
+          1010,
+          404,
           188,
-          1617,
-          595,
-          441,
-          482,
+          629,
+          1618,
+          453,
+          495,
+          629,
+          328,
           7,
-          327,
-          623,
           133
         ]
       },
@@ -531,9 +531,9 @@
         "by_creator": [
           {
             "channel": "joinschoolofgains",
-            "n": 871,
-            "hit_rate": 0.5063145809414467,
-            "p": 0.7347541304984732
+            "n": 872,
+            "hit_rate": 0.5057339449541285,
+            "p": 0.7605550505752546
           },
           {
             "channel": "JosephCarlsonAfterHours",
@@ -542,22 +542,22 @@
             "p": 0.929372785249625
           },
           {
-            "channel": "futurenvesting",
-            "n": 391,
-            "hit_rate": 0.49104859335038364,
-            "p": 0.7616047905719291
-          },
-          {
-            "channel": "TradeBrigade",
-            "n": 976,
-            "hit_rate": 0.48975409836065575,
-            "p": 0.5430930455727528
-          },
-          {
             "channel": "StockswithJosh",
             "n": 612,
             "hit_rate": 0.48856209150326796,
             "p": 0.5992760405443295
+          },
+          {
+            "channel": "TradeBrigade",
+            "n": 1010,
+            "hit_rate": 0.4871287128712871,
+            "p": 0.43148914123231963
+          },
+          {
+            "channel": "futurenvesting",
+            "n": 404,
+            "hit_rate": 0.48514851485148514,
+            "p": 0.5842475392327627
           },
           {
             "channel": "DumbMoneyLive",
@@ -566,46 +566,46 @@
             "p": 0.42247890957581646
           },
           {
-            "channel": "StockedUp",
-            "n": 1617,
-            "hit_rate": 0.46320346320346323,
-            "p": 0.0033413732176525808
+            "channel": "AreteTrading",
+            "n": 629,
+            "hit_rate": 0.4642289348171701,
+            "p": 0.07928012273877767
           },
           {
-            "channel": "AreteTrading",
-            "n": 595,
-            "hit_rate": 0.45546218487394957,
-            "p": 0.03293679284084955
+            "channel": "StockedUp",
+            "n": 1618,
+            "hit_rate": 0.4635352286773795,
+            "p": 0.003629530465552108
           },
           {
             "channel": "OneOption",
-            "n": 441,
-            "hit_rate": 0.45351473922902497,
-            "p": 0.05668786073357304
+            "n": 453,
+            "hit_rate": 0.45695364238410596,
+            "p": 0.07408058811843103
           },
           {
             "channel": "amitinvesting",
-            "n": 482,
-            "hit_rate": 0.45228215767634855,
-            "p": 0.040283392001005225
+            "n": 495,
+            "hit_rate": 0.4484848484848485,
+            "p": 0.0245207455464209
+          },
+          {
+            "channel": "OptionsWithRyan",
+            "n": 629,
+            "hit_rate": 0.43084260731319557,
+            "p": 0.0005948206894610756
+          },
+          {
+            "channel": "Technical Tuesday",
+            "n": 328,
+            "hit_rate": 0.4298780487804878,
+            "p": 0.012846504113876172
           },
           {
             "channel": "ThePlainBagel",
             "n": 7,
             "hit_rate": 0.42857142857142855,
             "p": 1.0
-          },
-          {
-            "channel": "Technical Tuesday",
-            "n": 327,
-            "hit_rate": 0.42813455657492355,
-            "p": 0.010853623107587966
-          },
-          {
-            "channel": "OptionsWithRyan",
-            "n": 623,
-            "hit_rate": 0.42696629213483145,
-            "p": 0.00030430630369203117
           },
           {
             "channel": "wickedstocksofficial",
@@ -742,12 +742,6 @@
             "hit_rate": 0.631578947368421
           },
           {
-            "channel": "OneOption",
-            "ticker": "SPY",
-            "n": 46,
-            "hit_rate": 0.6304347826086957
-          },
-          {
             "channel": "StockedUp",
             "ticker": "CRWV",
             "n": 16,
@@ -770,6 +764,12 @@
             "ticker": "BTC",
             "n": 21,
             "hit_rate": 0.6190476190476191
+          },
+          {
+            "channel": "OneOption",
+            "ticker": "SPY",
+            "n": 47,
+            "hit_rate": 0.6170212765957447
           },
           {
             "channel": "amitinvesting",
@@ -796,26 +796,8 @@
             "hit_rate": 0.6086956521739131
           },
           {
-            "channel": "futurenvesting",
-            "ticker": "MU",
-            "n": 35,
-            "hit_rate": 0.6
-          },
-          {
-            "channel": "futurenvesting",
-            "ticker": "SPCX",
-            "n": 15,
-            "hit_rate": 0.6
-          },
-          {
             "channel": "JosephCarlsonAfterHours",
             "ticker": "MCO",
-            "n": 10,
-            "hit_rate": 0.6
-          },
-          {
-            "channel": "AreteTrading",
-            "ticker": "ORCL",
             "n": 10,
             "hit_rate": 0.6
           },
@@ -834,14 +816,8 @@
           {
             "channel": "TradeBrigade",
             "ticker": "QQQ",
-            "n": 57,
-            "hit_rate": 0.5964912280701754
-          },
-          {
-            "channel": "amitinvesting",
-            "ticker": "BTC",
-            "n": 22,
-            "hit_rate": 0.5909090909090909
+            "n": 58,
+            "hit_rate": 0.5862068965517241
           },
           {
             "channel": "StockedUp",
@@ -862,6 +838,12 @@
             "hit_rate": 0.5833333333333334
           },
           {
+            "channel": "OptionsWithRyan",
+            "ticker": "AMZN",
+            "n": 12,
+            "hit_rate": 0.5833333333333334
+          },
+          {
             "channel": "Technical Tuesday",
             "ticker": "MSFT",
             "n": 12,
@@ -870,12 +852,6 @@
           {
             "channel": "StockswithJosh",
             "ticker": "NOW",
-            "n": 12,
-            "hit_rate": 0.5833333333333334
-          },
-          {
-            "channel": "amitinvesting",
-            "ticker": "CRWV",
             "n": 12,
             "hit_rate": 0.5833333333333334
           },
@@ -916,6 +892,12 @@
             "hit_rate": 0.5625
           },
           {
+            "channel": "futurenvesting",
+            "ticker": "SPCX",
+            "n": 16,
+            "hit_rate": 0.5625
+          },
+          {
             "channel": "StockswithJosh",
             "ticker": "SPY",
             "n": 61,
@@ -928,10 +910,10 @@
             "hit_rate": 0.5555555555555556
           },
           {
-            "channel": "OneOption",
-            "ticker": "MSFT",
-            "n": 20,
-            "hit_rate": 0.55
+            "channel": "futurenvesting",
+            "ticker": "MU",
+            "n": 38,
+            "hit_rate": 0.5526315789473685
           },
           {
             "channel": "JosephCarlsonAfterHours",
@@ -970,8 +952,8 @@
             "hit_rate": 0.5454545454545454
           },
           {
-            "channel": "OptionsWithRyan",
-            "ticker": "AMZN",
+            "channel": "AreteTrading",
+            "ticker": "ORCL",
             "n": 11,
             "hit_rate": 0.5454545454545454
           },
@@ -988,10 +970,22 @@
             "hit_rate": 0.5454545454545454
           },
           {
+            "channel": "amitinvesting",
+            "ticker": "BTC",
+            "n": 24,
+            "hit_rate": 0.5416666666666666
+          },
+          {
             "channel": "DumbMoneyLive",
             "ticker": "AMZN",
             "n": 37,
             "hit_rate": 0.5405405405405406
+          },
+          {
+            "channel": "amitinvesting",
+            "ticker": "CRWV",
+            "n": 13,
+            "hit_rate": 0.5384615384615384
           },
           {
             "channel": "StockedUp",
@@ -1042,12 +1036,6 @@
             "hit_rate": 0.5294117647058824
           },
           {
-            "channel": "amitinvesting",
-            "ticker": "NBIS",
-            "n": 17,
-            "hit_rate": 0.5294117647058824
-          },
-          {
             "channel": "OptionsWithRyan",
             "ticker": "MU",
             "n": 19,
@@ -1060,10 +1048,10 @@
             "hit_rate": 0.5263157894736842
           },
           {
-            "channel": "TradeBrigade",
-            "ticker": "VIX",
-            "n": 19,
-            "hit_rate": 0.5263157894736842
+            "channel": "OneOption",
+            "ticker": "MSFT",
+            "n": 21,
+            "hit_rate": 0.5238095238095238
           },
           {
             "channel": "StockswithJosh",
@@ -1074,6 +1062,12 @@
           {
             "channel": "StockedUp",
             "ticker": "TLT",
+            "n": 21,
+            "hit_rate": 0.5238095238095238
+          },
+          {
+            "channel": "TradeBrigade",
+            "ticker": "PLTR",
             "n": 21,
             "hit_rate": 0.5238095238095238
           },
@@ -1094,6 +1088,12 @@
             "ticker": "USO",
             "n": 56,
             "hit_rate": 0.5178571428571429
+          },
+          {
+            "channel": "TradeBrigade",
+            "ticker": "META",
+            "n": 29,
+            "hit_rate": 0.5172413793103449
           },
           {
             "channel": "StockedUp",
@@ -1132,12 +1132,6 @@
             "hit_rate": 0.5
           },
           {
-            "channel": "TradeBrigade",
-            "ticker": "META",
-            "n": 28,
-            "hit_rate": 0.5
-          },
-          {
             "channel": "OptionsWithRyan",
             "ticker": "WDC",
             "n": 24,
@@ -1163,7 +1157,7 @@
           },
           {
             "channel": "TradeBrigade",
-            "ticker": "PLTR",
+            "ticker": "VIX",
             "n": 20,
             "hit_rate": 0.5
           },
@@ -1180,9 +1174,21 @@
             "hit_rate": 0.5
           },
           {
+            "channel": "amitinvesting",
+            "ticker": "NBIS",
+            "n": 18,
+            "hit_rate": 0.5
+          },
+          {
             "channel": "joinschoolofgains",
             "ticker": "IWM",
             "n": 18,
+            "hit_rate": 0.5
+          },
+          {
+            "channel": "futurenvesting",
+            "ticker": "AMZN",
+            "n": 14,
             "hit_rate": 0.5
           },
           {
@@ -1288,6 +1294,12 @@
             "hit_rate": 0.47619047619047616
           },
           {
+            "channel": "amitinvesting",
+            "ticker": "SPY",
+            "n": 19,
+            "hit_rate": 0.47368421052631576
+          },
+          {
             "channel": "JosephCarlsonAfterHours",
             "ticker": "COST",
             "n": 19,
@@ -1306,12 +1318,6 @@
             "hit_rate": 0.47058823529411764
           },
           {
-            "channel": "TradeBrigade",
-            "ticker": "AMD",
-            "n": 34,
-            "hit_rate": 0.47058823529411764
-          },
-          {
             "channel": "amitinvesting",
             "ticker": "META",
             "n": 17,
@@ -1320,6 +1326,12 @@
           {
             "channel": "joinschoolofgains",
             "ticker": "INTC",
+            "n": 17,
+            "hit_rate": 0.47058823529411764
+          },
+          {
+            "channel": "amitinvesting",
+            "ticker": "SNDK",
             "n": 17,
             "hit_rate": 0.47058823529411764
           },
@@ -1342,22 +1354,16 @@
             "hit_rate": 0.46153846153846156
           },
           {
-            "channel": "futurenvesting",
-            "ticker": "AMZN",
-            "n": 13,
-            "hit_rate": 0.46153846153846156
-          },
-          {
-            "channel": "joinschoolofgains",
-            "ticker": "BTC",
-            "n": 13,
-            "hit_rate": 0.46153846153846156
-          },
-          {
             "channel": "TradeBrigade",
             "ticker": "AAPL",
             "n": 24,
             "hit_rate": 0.4583333333333333
+          },
+          {
+            "channel": "TradeBrigade",
+            "ticker": "AMD",
+            "n": 35,
+            "hit_rate": 0.45714285714285713
           },
           {
             "channel": "joinschoolofgains",
@@ -1369,12 +1375,6 @@
             "channel": "TradeBrigade",
             "ticker": "AVGO",
             "n": 22,
-            "hit_rate": 0.45454545454545453
-          },
-          {
-            "channel": "futurenvesting",
-            "ticker": "GOOGL",
-            "n": 11,
             "hit_rate": 0.45454545454545453
           },
           {
@@ -1396,6 +1396,12 @@
             "hit_rate": 0.45454545454545453
           },
           {
+            "channel": "TradeBrigade",
+            "ticker": "IWM",
+            "n": 51,
+            "hit_rate": 0.45098039215686275
+          },
+          {
             "channel": "joinschoolofgains",
             "ticker": "AVGO",
             "n": 20,
@@ -1414,18 +1420,6 @@
             "hit_rate": 0.4444444444444444
           },
           {
-            "channel": "amitinvesting",
-            "ticker": "SPY",
-            "n": 18,
-            "hit_rate": 0.4444444444444444
-          },
-          {
-            "channel": "TradeBrigade",
-            "ticker": "IWM",
-            "n": 50,
-            "hit_rate": 0.44
-          },
-          {
             "channel": "joinschoolofgains",
             "ticker": "META",
             "n": 25,
@@ -1438,16 +1432,16 @@
             "hit_rate": 0.4375
           },
           {
-            "channel": "amitinvesting",
-            "ticker": "SNDK",
+            "channel": "StockedUp",
+            "ticker": "MRNA",
             "n": 16,
             "hit_rate": 0.4375
           },
           {
             "channel": "StockedUp",
-            "ticker": "MRNA",
-            "n": 16,
-            "hit_rate": 0.4375
+            "ticker": "BTC",
+            "n": 23,
+            "hit_rate": 0.43478260869565216
           },
           {
             "channel": "OptionsWithRyan",
@@ -1465,6 +1459,12 @@
             "channel": "OptionsWithRyan",
             "ticker": "DRAM",
             "n": 21,
+            "hit_rate": 0.42857142857142855
+          },
+          {
+            "channel": "joinschoolofgains",
+            "ticker": "BTC",
+            "n": 14,
             "hit_rate": 0.42857142857142855
           },
           {
@@ -1492,14 +1492,14 @@
             "hit_rate": 0.42857142857142855
           },
           {
-            "channel": "AreteTrading",
-            "ticker": "QQQ",
-            "n": 45,
-            "hit_rate": 0.4222222222222222
-          },
-          {
             "channel": "joinschoolofgains",
             "ticker": "SNDK",
+            "n": 12,
+            "hit_rate": 0.4166666666666667
+          },
+          {
+            "channel": "futurenvesting",
+            "ticker": "META",
             "n": 12,
             "hit_rate": 0.4166666666666667
           },
@@ -1516,16 +1516,28 @@
             "hit_rate": 0.41379310344827586
           },
           {
+            "channel": "AreteTrading",
+            "ticker": "MU",
+            "n": 29,
+            "hit_rate": 0.41379310344827586
+          },
+          {
+            "channel": "AreteTrading",
+            "ticker": "QQQ",
+            "n": 46,
+            "hit_rate": 0.41304347826086957
+          },
+          {
             "channel": "StockswithJosh",
             "ticker": "PLTR",
             "n": 17,
             "hit_rate": 0.4117647058823529
           },
           {
-            "channel": "StockedUp",
-            "ticker": "BTC",
-            "n": 22,
-            "hit_rate": 0.4090909090909091
+            "channel": "AreteTrading",
+            "ticker": "SNDK",
+            "n": 30,
+            "hit_rate": 0.4
           },
           {
             "channel": "StockedUp",
@@ -1546,6 +1558,12 @@
             "hit_rate": 0.4
           },
           {
+            "channel": "AreteTrading",
+            "ticker": "BTC",
+            "n": 10,
+            "hit_rate": 0.4
+          },
+          {
             "channel": "OneOption",
             "ticker": "TSM",
             "n": 10,
@@ -1559,9 +1577,21 @@
           },
           {
             "channel": "OptionsWithRyan",
+            "ticker": "SPY",
+            "n": 23,
+            "hit_rate": 0.391304347826087
+          },
+          {
+            "channel": "OptionsWithRyan",
             "ticker": "IREN",
             "n": 18,
             "hit_rate": 0.3888888888888889
+          },
+          {
+            "channel": "futurenvesting",
+            "ticker": "GOOGL",
+            "n": 13,
+            "hit_rate": 0.38461538461538464
           },
           {
             "channel": "TradeBrigade",
@@ -1594,21 +1624,9 @@
             "hit_rate": 0.37037037037037035
           },
           {
-            "channel": "AreteTrading",
-            "ticker": "MU",
-            "n": 27,
-            "hit_rate": 0.37037037037037035
-          },
-          {
             "channel": "StockedUp",
             "ticker": "MU",
             "n": 33,
-            "hit_rate": 0.36363636363636365
-          },
-          {
-            "channel": "OptionsWithRyan",
-            "ticker": "SPY",
-            "n": 22,
             "hit_rate": 0.36363636363636365
           },
           {
@@ -1618,8 +1636,8 @@
             "hit_rate": 0.36363636363636365
           },
           {
-            "channel": "futurenvesting",
-            "ticker": "META",
+            "channel": "amitinvesting",
+            "ticker": "AMZN",
             "n": 11,
             "hit_rate": 0.36363636363636365
           },
@@ -1646,18 +1664,6 @@
             "ticker": "OXY",
             "n": 11,
             "hit_rate": 0.36363636363636365
-          },
-          {
-            "channel": "AreteTrading",
-            "ticker": "SNDK",
-            "n": 28,
-            "hit_rate": 0.35714285714285715
-          },
-          {
-            "channel": "OptionsWithRyan",
-            "ticker": "BE",
-            "n": 20,
-            "hit_rate": 0.35
           },
           {
             "channel": "DumbMoneyLive",
@@ -1690,6 +1696,12 @@
             "hit_rate": 0.3333333333333333
           },
           {
+            "channel": "OptionsWithRyan",
+            "ticker": "BE",
+            "n": 21,
+            "hit_rate": 0.3333333333333333
+          },
+          {
             "channel": "amitinvesting",
             "ticker": "MU",
             "n": 21,
@@ -1714,12 +1726,6 @@
             "hit_rate": 0.3142857142857143
           },
           {
-            "channel": "TradeBrigade",
-            "ticker": "TSLA",
-            "n": 51,
-            "hit_rate": 0.3137254901960784
-          },
-          {
             "channel": "OptionsWithRyan",
             "ticker": "COHR",
             "n": 32,
@@ -1730,6 +1736,12 @@
             "ticker": "GOOGL",
             "n": 16,
             "hit_rate": 0.3125
+          },
+          {
+            "channel": "TradeBrigade",
+            "ticker": "TSLA",
+            "n": 52,
+            "hit_rate": 0.3076923076923077
           },
           {
             "channel": "StockedUp",
@@ -1756,12 +1768,6 @@
             "hit_rate": 0.3076923076923077
           },
           {
-            "channel": "AreteTrading",
-            "ticker": "AMD",
-            "n": 20,
-            "hit_rate": 0.3
-          },
-          {
             "channel": "joinschoolofgains",
             "ticker": "BA",
             "n": 10,
@@ -1776,12 +1782,6 @@
           {
             "channel": "OptionsWithRyan",
             "ticker": "SNDK",
-            "n": 10,
-            "hit_rate": 0.3
-          },
-          {
-            "channel": "amitinvesting",
-            "ticker": "AMZN",
             "n": 10,
             "hit_rate": 0.3
           },
@@ -1804,14 +1804,8 @@
             "hit_rate": 0.3
           },
           {
-            "channel": "amitinvesting",
-            "ticker": "GOOGL",
-            "n": 17,
-            "hit_rate": 0.29411764705882354
-          },
-          {
-            "channel": "amitinvesting",
-            "ticker": "NVDA",
+            "channel": "AreteTrading",
+            "ticker": "AMD",
             "n": 21,
             "hit_rate": 0.2857142857142857
           },
@@ -1834,20 +1828,26 @@
             "hit_rate": 0.28
           },
           {
+            "channel": "amitinvesting",
+            "ticker": "GOOGL",
+            "n": 18,
+            "hit_rate": 0.2777777777777778
+          },
+          {
             "channel": "joinschoolofgains",
             "ticker": "AMD",
             "n": 18,
             "hit_rate": 0.2777777777777778
           },
           {
-            "channel": "StockswithJosh",
-            "ticker": "AAPL",
-            "n": 11,
+            "channel": "amitinvesting",
+            "ticker": "NVDA",
+            "n": 22,
             "hit_rate": 0.2727272727272727
           },
           {
-            "channel": "OneOption",
-            "ticker": "TSLA",
+            "channel": "StockswithJosh",
+            "ticker": "AAPL",
             "n": 11,
             "hit_rate": 0.2727272727272727
           },
@@ -1872,6 +1872,18 @@
           {
             "channel": "DumbMoneyLive",
             "ticker": "HOOD",
+            "n": 12,
+            "hit_rate": 0.25
+          },
+          {
+            "channel": "OneOption",
+            "ticker": "TSLA",
+            "n": 12,
+            "hit_rate": 0.25
+          },
+          {
+            "channel": "amitinvesting",
+            "ticker": "SPCX",
             "n": 12,
             "hit_rate": 0.25
           },
@@ -1906,10 +1918,16 @@
             "hit_rate": 0.23076923076923078
           },
           {
+            "channel": "Technical Tuesday",
+            "ticker": "BTC",
+            "n": 18,
+            "hit_rate": 0.2222222222222222
+          },
+          {
             "channel": "futurenvesting",
             "ticker": "NVDA",
-            "n": 27,
-            "hit_rate": 0.2222222222222222
+            "n": 28,
+            "hit_rate": 0.21428571428571427
           },
           {
             "channel": "AreteTrading",
@@ -1922,18 +1940,6 @@
             "ticker": "ORCL",
             "n": 10,
             "hit_rate": 0.2
-          },
-          {
-            "channel": "amitinvesting",
-            "ticker": "SPCX",
-            "n": 11,
-            "hit_rate": 0.18181818181818182
-          },
-          {
-            "channel": "Technical Tuesday",
-            "ticker": "BTC",
-            "n": 17,
-            "hit_rate": 0.17647058823529413
           },
           {
             "channel": "amitinvesting",
@@ -1968,16 +1974,22 @@
             "hit_rate": 0.5853658536585366
           },
           {
-            "channel": "futurenvesting",
-            "sector": "Industrials",
-            "n": 36,
-            "hit_rate": 0.5833333333333334
+            "channel": "OptionsWithRyan",
+            "sector": "Consumer Cyclical",
+            "n": 19,
+            "hit_rate": 0.5789473684210527
           },
           {
             "channel": "DumbMoneyLive",
             "sector": "Utilities",
             "n": 14,
             "hit_rate": 0.5714285714285714
+          },
+          {
+            "channel": "futurenvesting",
+            "sector": "Industrials",
+            "n": 37,
+            "hit_rate": 0.5675675675675675
           },
           {
             "channel": "AreteTrading",
@@ -1992,28 +2004,28 @@
             "hit_rate": 0.5555555555555556
           },
           {
-            "channel": "OptionsWithRyan",
-            "sector": "Consumer Cyclical",
-            "n": 18,
-            "hit_rate": 0.5555555555555556
-          },
-          {
             "channel": "joinschoolofgains",
             "sector": "Financial Services",
             "n": 64,
             "hit_rate": 0.546875
           },
           {
-            "channel": "futurenvesting",
-            "sector": "Technology",
-            "n": 219,
-            "hit_rate": 0.54337899543379
+            "channel": "OptionsWithRyan",
+            "sector": "Basic Materials",
+            "n": 11,
+            "hit_rate": 0.5454545454545454
           },
           {
             "channel": "JosephCarlsonAfterHours",
             "sector": "Financial Services",
             "n": 50,
             "hit_rate": 0.54
+          },
+          {
+            "channel": "futurenvesting",
+            "sector": "Technology",
+            "n": 225,
+            "hit_rate": 0.5377777777777778
           },
           {
             "channel": "StockedUp",
@@ -2088,16 +2100,10 @@
             "hit_rate": 0.5
           },
           {
-            "channel": "OptionsWithRyan",
-            "sector": "Basic Materials",
-            "n": 10,
-            "hit_rate": 0.5
-          },
-          {
             "channel": "TradeBrigade",
             "sector": "Technology",
-            "n": 400,
-            "hit_rate": 0.4925
+            "n": 412,
+            "hit_rate": 0.49514563106796117
           },
           {
             "channel": "joinschoolofgains",
@@ -2106,28 +2112,28 @@
             "hit_rate": 0.4904306220095694
           },
           {
-            "channel": "futurenvesting",
-            "sector": "Communication Services",
-            "n": 47,
-            "hit_rate": 0.48936170212765956
-          },
-          {
             "channel": "Technical Tuesday",
             "sector": "Technology",
             "n": 180,
             "hit_rate": 0.4888888888888889
           },
           {
-            "channel": "amitinvesting",
-            "sector": "Technology",
-            "n": 257,
-            "hit_rate": 0.48638132295719844
-          },
-          {
             "channel": "StockedUp",
             "sector": "Consumer Defensive",
             "n": 33,
             "hit_rate": 0.48484848484848486
+          },
+          {
+            "channel": "amitinvesting",
+            "sector": "Technology",
+            "n": 262,
+            "hit_rate": 0.48091603053435117
+          },
+          {
+            "channel": "futurenvesting",
+            "sector": "Communication Services",
+            "n": 50,
+            "hit_rate": 0.48
           },
           {
             "channel": "AreteTrading",
@@ -2179,21 +2185,33 @@
           },
           {
             "channel": "TradeBrigade",
-            "sector": "Industrials",
-            "n": 24,
-            "hit_rate": 0.4583333333333333
+            "sector": "Communication Services",
+            "n": 80,
+            "hit_rate": 0.4625
           },
           {
             "channel": "OneOption",
             "sector": "Technology",
-            "n": 217,
-            "hit_rate": 0.45622119815668205
+            "n": 223,
+            "hit_rate": 0.4618834080717489
           },
           {
             "channel": "TradeBrigade",
-            "sector": "Communication Services",
-            "n": 78,
-            "hit_rate": 0.44871794871794873
+            "sector": "Industrials",
+            "n": 26,
+            "hit_rate": 0.46153846153846156
+          },
+          {
+            "channel": "AreteTrading",
+            "sector": "Technology",
+            "n": 265,
+            "hit_rate": 0.4490566037735849
+          },
+          {
+            "channel": "OptionsWithRyan",
+            "sector": "Technology",
+            "n": 283,
+            "hit_rate": 0.4452296819787986
           },
           {
             "channel": "StockswithJosh",
@@ -2208,28 +2226,16 @@
             "hit_rate": 0.44329896907216493
           },
           {
-            "channel": "OptionsWithRyan",
-            "sector": "Technology",
-            "n": 282,
-            "hit_rate": 0.4432624113475177
+            "channel": "OneOption",
+            "sector": "Industrials",
+            "n": 25,
+            "hit_rate": 0.44
           },
           {
             "channel": "StockedUp",
             "sector": "Technology",
             "n": 473,
             "hit_rate": 0.4397463002114165
-          },
-          {
-            "channel": "AreteTrading",
-            "sector": "Technology",
-            "n": 247,
-            "hit_rate": 0.43724696356275305
-          },
-          {
-            "channel": "amitinvesting",
-            "sector": "Communication Services",
-            "n": 55,
-            "hit_rate": 0.43636363636363634
           },
           {
             "channel": "amitinvesting",
@@ -2244,9 +2250,27 @@
             "hit_rate": 0.43243243243243246
           },
           {
+            "channel": "AreteTrading",
+            "sector": "Financial Services",
+            "n": 42,
+            "hit_rate": 0.42857142857142855
+          },
+          {
+            "channel": "amitinvesting",
+            "sector": "Communication Services",
+            "n": 57,
+            "hit_rate": 0.42105263157894735
+          },
+          {
+            "channel": "OptionsWithRyan",
+            "sector": "Financial Services",
+            "n": 69,
+            "hit_rate": 0.42028985507246375
+          },
+          {
             "channel": "OneOption",
-            "sector": "Industrials",
-            "n": 24,
+            "sector": "Communication Services",
+            "n": 36,
             "hit_rate": 0.4166666666666667
           },
           {
@@ -2256,28 +2280,10 @@
             "hit_rate": 0.4153846153846154
           },
           {
-            "channel": "OptionsWithRyan",
-            "sector": "Financial Services",
-            "n": 68,
-            "hit_rate": 0.4117647058823529
-          },
-          {
-            "channel": "AreteTrading",
-            "sector": "Financial Services",
-            "n": 35,
-            "hit_rate": 0.4
-          },
-          {
-            "channel": "OneOption",
-            "sector": "Communication Services",
-            "n": 35,
-            "hit_rate": 0.4
-          },
-          {
-            "channel": "OneOption",
+            "channel": "futurenvesting",
             "sector": "Consumer Cyclical",
-            "n": 20,
-            "hit_rate": 0.4
+            "n": 27,
+            "hit_rate": 0.4074074074074074
           },
           {
             "channel": "StockedUp",
@@ -2292,16 +2298,16 @@
             "hit_rate": 0.3888888888888889
           },
           {
-            "channel": "OptionsWithRyan",
-            "sector": "Industrials",
-            "n": 31,
-            "hit_rate": 0.3870967741935484
+            "channel": "OneOption",
+            "sector": "Consumer Cyclical",
+            "n": 21,
+            "hit_rate": 0.38095238095238093
           },
           {
-            "channel": "futurenvesting",
-            "sector": "Consumer Cyclical",
-            "n": 26,
-            "hit_rate": 0.38461538461538464
+            "channel": "OptionsWithRyan",
+            "sector": "Industrials",
+            "n": 32,
+            "hit_rate": 0.375
           },
           {
             "channel": "Technical Tuesday",
@@ -2366,26 +2372,26 @@
           {
             "channel": "amitinvesting",
             "sector": "Consumer Cyclical",
+            "n": 35,
+            "hit_rate": 0.3142857142857143
+          },
+          {
+            "channel": "amitinvesting",
+            "sector": "Industrials",
             "n": 33,
             "hit_rate": 0.30303030303030304
           },
           {
             "channel": "TradeBrigade",
             "sector": "Consumer Cyclical",
-            "n": 94,
-            "hit_rate": 0.2978723404255319
+            "n": 96,
+            "hit_rate": 0.2916666666666667
           },
           {
             "channel": "DumbMoneyLive",
             "sector": "Communication Services",
             "n": 35,
             "hit_rate": 0.2857142857142857
-          },
-          {
-            "channel": "amitinvesting",
-            "sector": "Industrials",
-            "n": 32,
-            "hit_rate": 0.28125
           },
           {
             "channel": "wickedstocksofficial",
@@ -2396,11 +2402,11 @@
           {
             "channel": "futurenvesting",
             "sector": "Financial Services",
-            "n": 27,
-            "hit_rate": 0.1111111111111111
+            "n": 28,
+            "hit_rate": 0.10714285714285714
           }
         ],
-        "missing_sector_calls": 1624
+        "missing_sector_calls": 1656
       },
       "rank": 4
     },
@@ -2408,16 +2414,16 @@
       "id": "earnings",
       "title": "Pre vs post earnings",
       "test_id": 8,
-      "n": 1187,
+      "n": 1195,
       "extra_n": null,
       "too_few": false,
       "significant": false,
-      "p_value": 0.124,
+      "p_value": 0.1256,
       "test_name": "permutation test of 5d hit rate, calls in the 5 sessions before a yfinance earnings date vs the 3 sessions after; dates are not guessed when missing",
-      "sentence": "Directional calls in the five sessions before a listed earnings date hit 45% over 5d (n=703); calls in the three sessions after earnings hit 50% (n=484); calls away from earnings hit 46% (n=4907); 1678 scored calls had no earnings date for that ticker; the pre/post gap could be chance (p=0.12).",
+      "sentence": "Directional calls in the five sessions before a listed earnings date hit 45% over 5d (n=703); calls in the three sessions after earnings hit 50% (n=492); calls away from earnings hit 47% (n=4980); 1712 scored calls had no earnings date for that ticker; the pre/post gap could be chance (p=0.13).",
       "flag": "could be chance",
       "horizon": "5d",
-      "strength": 0.2574,
+      "strength": 0.256,
       "chart": {
         "type": "bar",
         "labels": [
@@ -2430,8 +2436,8 @@
             "label": "5d hit rate",
             "values": [
               0.4509,
-              0.4979,
-              0.464
+              0.4959,
+              0.4653
             ],
             "colors": [
               "#e0b34c",
@@ -2443,8 +2449,8 @@
         "y_format": "percent",
         "n_labels": [
           703,
-          484,
-          4907
+          492,
+          4980
         ]
       },
       "stats": {
@@ -2453,67 +2459,68 @@
           "hit_rate": 0.45092460881934565
         },
         "post": {
-          "n": 484,
-          "hit_rate": 0.49793388429752067
+          "n": 492,
+          "hit_rate": 0.4959349593495935
         },
         "neither": {
-          "n": 4907,
-          "hit_rate": 0.4640309761565111
+          "n": 4980,
+          "hit_rate": 0.46526104417670683
         },
-        "unknown": 1678,
-        "diff": -0.04700927547817502
+        "unknown": 1712,
+        "diff": -0.04501035053024782
       },
       "rank": 5
     },
     {
-      "id": "regime",
-      "title": "Bullish calls above vs below the 50-day average",
-      "test_id": 6,
-      "n": 4343,
+      "id": "flips",
+      "title": "Flip quality vs first calls",
+      "test_id": 9,
+      "n": 3129,
       "extra_n": null,
       "too_few": false,
       "significant": false,
-      "p_value": 0.3823,
-      "test_name": "permutation test of 5d hit rate for bullish calls above vs below the 50-day average at the last close on or before the video date",
-      "sentence": "Bullish calls when the stock was above its 50-day average hit 45% over 5d (n=2354); when it was below, they hit 47% (n=1989); the gap could be chance (p=0.38).",
+      "p_value": 0.3551,
+      "test_name": "permutation test of 5d hit rate, a creator's flipped call vs their first directional call on that ticker",
+      "sentence": "When a creator flipped from bullish to bearish or the other way, those flipped 5d calls hit 47% (n=1647), versus 49% for that creator's first scored call on a ticker (n=1482); the gap could be chance (p=0.36).",
       "flag": "could be chance",
       "horizon": "5d",
-      "strength": 0.1408,
+      "strength": 0.1474,
       "chart": {
         "type": "bar",
         "labels": [
-          "Bullish, above 50-day",
-          "Bullish, below 50-day"
+          "Flipped calls",
+          "First call on a ticker"
         ],
         "datasets": [
           {
             "label": "5d hit rate",
             "values": [
-              0.455,
-              0.4686
+              0.4718,
+              0.4885
             ],
             "colors": [
-              "#3ecf8e",
-              "#f06470"
+              "#e0b34c",
+              "#7aa2ff"
             ]
           }
         ],
         "y_format": "percent",
         "n_labels": [
-          2354,
-          1989
+          1647,
+          1482
         ]
       },
       "stats": {
-        "above": {
-          "n": 2354,
-          "hit_rate": 0.45497026338147833
+        "flips": {
+          "n": 1647,
+          "hit_rate": 0.47176684881602915
         },
-        "below": {
-          "n": 1989,
-          "hit_rate": 0.4685771744595274
+        "firsts": {
+          "n": 1482,
+          "hit_rate": 0.4885290148448043
         },
-        "diff": -0.013606911078049067
+        "diff": -0.01676216602877517,
+        "n_flip_events": 1719
       },
       "rank": 6
     },
@@ -2525,12 +2532,12 @@
       "extra_n": null,
       "too_few": false,
       "significant": false,
-      "p_value": 0.4382,
+      "p_value": 0.4126,
       "test_name": "lead-lag counts in 7-day-gap clusters; permutation test of 5d hit rate, first mention vs follow within 1\u20135 days",
-      "sentence": "Lead-lag counts use every mention, not just directional ones. StockedUp was first in a ticker cluster most often (732 times); the most common lead-lag pair was joinschoolofgains then Technical Tuesday within 1\u20135 days (29 times); first mentions in a cluster hit 47% on the 5d score (n=1704), and later follows hit 50% (n=348); that hit-rate gap could be chance (p=0.44).",
+      "sentence": "Lead-lag counts use every mention, not just directional ones. StockedUp was first in a ticker cluster most often (732 times); the most common lead-lag pair was joinschoolofgains then Technical Tuesday within 1\u20135 days (29 times); first mentions in a cluster hit 47% on the 5d score (n=1723), and later follows hit 50% (n=357); that hit-rate gap could be chance (p=0.41).",
       "flag": "could be chance",
       "horizon": "5d",
-      "strength": 0.1241,
+      "strength": 0.1306,
       "chart": {
         "type": "bar",
         "labels": [
@@ -2663,67 +2670,66 @@
           "n": 29
         },
         "first_hit": {
-          "n": 1704,
-          "hit_rate": 0.47300469483568075
+          "n": 1723,
+          "hit_rate": 0.4741729541497388
         },
         "follow_hit": {
-          "n": 348,
-          "hit_rate": 0.49712643678160917
+          "n": 357,
+          "hit_rate": 0.49859943977591037
         },
-        "diff": -0.02412174194592842
+        "diff": -0.024426485626171557
       },
       "rank": 7
     },
     {
-      "id": "flips",
-      "title": "Flip quality vs first calls",
-      "test_id": 9,
-      "n": 3085,
+      "id": "regime",
+      "title": "Bullish calls above vs below the 50-day average",
+      "test_id": 6,
+      "n": 4405,
       "extra_n": null,
       "too_few": false,
       "significant": false,
-      "p_value": 0.4701,
-      "test_name": "permutation test of 5d hit rate, a creator's flipped call vs their first directional call on that ticker",
-      "sentence": "When a creator flipped from bullish to bearish or the other way, those flipped 5d calls hit 47% (n=1619), versus 49% for that creator's first scored call on a ticker (n=1466); the gap could be chance (p=0.47).",
+      "p_value": 0.4289,
+      "test_name": "permutation test of 5d hit rate for bullish calls above vs below the 50-day average at the last close on or before the video date",
+      "sentence": "Bullish calls when the stock was above its 50-day average hit 46% over 5d (n=2395); when it was below, they hit 47% (n=2010); the gap could be chance (p=0.43).",
       "flag": "could be chance",
       "horizon": "5d",
-      "strength": 0.1169,
+      "strength": 0.1283,
       "chart": {
         "type": "bar",
         "labels": [
-          "Flipped calls",
-          "First call on a ticker"
+          "Bullish, above 50-day",
+          "Bullish, below 50-day"
         ],
         "datasets": [
           {
             "label": "5d hit rate",
             "values": [
-              0.475,
-              0.4884
+              0.4559,
+              0.4682
             ],
             "colors": [
-              "#e0b34c",
-              "#7aa2ff"
+              "#3ecf8e",
+              "#f06470"
             ]
           }
         ],
         "y_format": "percent",
         "n_labels": [
-          1619,
-          1466
+          2395,
+          2010
         ]
       },
       "stats": {
-        "flips": {
-          "n": 1619,
-          "hit_rate": 0.4749845583693638
+        "above": {
+          "n": 2395,
+          "hit_rate": 0.4559498956158664
         },
-        "firsts": {
-          "n": 1466,
-          "hit_rate": 0.48840381991814463
+        "below": {
+          "n": 2010,
+          "hit_rate": 0.4681592039800995
         },
-        "diff": -0.013419261548780814,
-        "n_flip_events": 1719
+        "diff": -0.012209308364233118
       },
       "rank": 8
     },
@@ -2731,16 +2737,16 @@
       "id": "chasing",
       "title": "Recency / chasing big days",
       "test_id": 5,
-      "n": 7772,
+      "n": 7887,
       "extra_n": null,
       "too_few": false,
       "significant": false,
-      "p_value": 0.652,
+      "p_value": 0.5569,
       "test_name": "permutation test of 5d hit rate, calls after |prior session| > 2\u00d7 20-session median daily move vs others",
-      "sentence": "calls made right after a session whose move was more than twice that stock's typical daily move (20-session median) hit 47% over 5d (n=2177); other directional calls hit 47% (n=5595); bullish calls after a big up day hit 46% (n=1166); bearish calls after a big down day hit 45% (n=633); the main gap could be chance (p=0.65).",
+      "sentence": "calls made right after a session whose move was more than twice that stock's typical daily move (20-session median) hit 48% over 5d (n=2179); other directional calls hit 47% (n=5708); bullish calls after a big up day hit 46% (n=1167); bearish calls after a big down day hit 45% (n=633); the main gap could be chance (p=0.56).",
       "flag": "could be chance",
       "horizon": "5d",
-      "strength": 0.0853,
+      "strength": 0.1025,
       "chart": {
         "type": "bar",
         "labels": [
@@ -2753,10 +2759,10 @@
           {
             "label": "5d hit rate",
             "values": [
-              0.4745,
+              0.4759,
               0.4685,
-              0.4623,
-              0.4518
+              0.4644,
+              0.4534
             ],
             "colors": [
               "#e0b34c",
@@ -2768,30 +2774,30 @@
         ],
         "y_format": "percent",
         "n_labels": [
-          2177,
-          5595,
-          1166,
+          2179,
+          5708,
+          1167,
           633
         ]
       },
       "stats": {
         "chase": {
-          "n": 2177,
-          "hit_rate": 0.4745062011943041
+          "n": 2179,
+          "hit_rate": 0.47590637907296923
         },
         "rest": {
-          "n": 5595,
-          "hit_rate": 0.46845397676496875
+          "n": 5708,
+          "hit_rate": 0.4684653118430273
         },
         "bullish_after_up": {
-          "n": 1166,
-          "hit_rate": 0.46226415094339623
+          "n": 1167,
+          "hit_rate": 0.4644387317909169
         },
         "bearish_after_down": {
           "n": 633,
-          "hit_rate": 0.4518167456556082
+          "hit_rate": 0.45339652448657186
         },
-        "diff": 0.00605222442933534
+        "diff": 0.007441067229941922
       },
       "rank": 9
     },
@@ -2799,19 +2805,19 @@
       "id": "spikes",
       "title": "Mention spikes and later returns",
       "test_id": 3,
-      "n": 8157,
+      "n": 8301,
       "extra_n": {
-        "spike_days": 1553,
-        "normal_days": 6604
+        "spike_days": 1589,
+        "normal_days": 6712
       },
       "too_few": false,
       "significant": false,
-      "p_value": 0.8168,
+      "p_value": 0.7308,
       "test_name": "permutation test of mean 5d return, spike ticker-days (\u22653 creators in 2 days) vs other mention days; bootstrap CI on the means",
-      "sentence": "A spike is three or more distinct creators mentioning the same ticker in two calendar days. ticker-days with at least three creators in a two-day window had a mean next-5d return of -0.1% (n=1553); 48% of those spike days were followed by a positive 5d move, 52% by a negative one; ordinary mention days averaged -0.1% (n=6604); the difference could be chance (p=0.82).",
+      "sentence": "A spike is three or more distinct creators mentioning the same ticker in two calendar days. ticker-days with at least three creators in a two-day window had a mean next-5d return of -0.1% (n=1589); 48% of those spike days were followed by a positive 5d move, 52% by a negative one; ordinary mention days averaged -0.2% (n=6712); the difference could be chance (p=0.73).",
       "flag": "could be chance",
       "horizon": "5d",
-      "strength": 0.0611,
+      "strength": 0.0732,
       "chart": {
         "type": "bar",
         "labels": [
@@ -2822,8 +2828,8 @@
           {
             "label": "Mean 5d return",
             "values": [
-              -0.0007,
-              -0.0013
+              -0.0008,
+              -0.0016
             ],
             "colors": [
               "#e0b34c",
@@ -2833,30 +2839,30 @@
         ],
         "y_format": "percent",
         "n_labels": [
-          1553,
-          6604
+          1589,
+          6712
         ]
       },
       "stats": {
         "spike": {
-          "n": 1553,
-          "mean": -0.0007012028383884479,
+          "n": 1589,
+          "mean": -0.0007857390709649899,
           "ci": [
-            -0.005329271312301554,
-            0.003979702653501816
+            -0.005381871145598445,
+            0.003612658344476646
           ],
-          "frac_pos": 0.4822923374114617,
-          "frac_neg": 0.5177076625885383
+          "frac_pos": 0.48269351793580867,
+          "frac_neg": 0.5173064820641913
         },
         "normal": {
-          "n": 6604,
-          "mean": -0.001317549403878843,
+          "n": 6712,
+          "mean": -0.0016321912568130282,
           "ci": [
-            -0.0036062780318711633,
-            0.0010127183114694174
+            -0.0038301638329497176,
+            0.0006071219682670604
           ]
         },
-        "diff": 0.0006163465654903951
+        "diff": 0.0008464521858480383
       },
       "rank": 10
     },
@@ -2864,13 +2870,13 @@
       "id": "price_talk",
       "title": "Did named price levels get tagged?",
       "test_id": 4,
-      "n": 6849,
+      "n": 6909,
       "extra_n": null,
       "too_few": false,
       "significant": false,
       "p_value": null,
       "test_name": "Descriptive tag rate for parsed price-talk levels at least 3% from spot, using daily high/low, resolved after 10 sessions. A 50% binomial is not used for ranking because it is a poor null for 10-day ranges.",
-      "sentence": "Named levels at least 3% from the then-current price were tagged on a later daily high or low in 3637 of 6849 resolved cases (53%) within 10 sessions, and among those tagged the median wait was 7 trading days; 897 further levels are still pending and are not counted as misses. A 50% coin-flip is a poor model of whether a 10-session high/low will tag a nearby level in a volatile sample (raw p=0.00 vs 50%), so this is not evidence that naming a level made it happen.",
+      "sentence": "Named levels at least 3% from the then-current price were tagged on a later daily high or low in 3650 of 6909 resolved cases (53%) within 10 sessions, and among those tagged the median wait was 7 trading days; 838 further levels are still pending and are not counted as misses. A 50% coin-flip is a poor model of whether a 10-session high/low will tag a nearby level in a volatile sample (raw p=0.00 vs 50%), so this is not evidence that naming a level made it happen.",
       "flag": null,
       "horizon": null,
       "strength": 0.0,
@@ -2890,14 +2896,14 @@
           {
             "label": "Levels \u22653% from spot",
             "values": [
-              597.0,
-              360.0,
-              272.0,
+              600.0,
+              363.0,
+              275.0,
               229.0,
               165.0,
-              548.0,
-              1466.0,
-              4109.0
+              551.0,
+              1467.0,
+              4097.0
             ],
             "colors": [
               "#7aa2ff",
@@ -2919,16 +2925,16 @@
         "n_targets": 12734,
         "n_already_at": 1051,
         "n_scored": 11683,
-        "n_hit": 7144,
-        "hit_rate": 0.6114867756569374,
+        "n_hit": 7179,
+        "hit_rate": 0.6144825815287169,
         "median_days_to_hit": 3,
         "resolved_far": {
-          "n": 6849,
-          "n_hit": 3637,
-          "hit_rate": 0.531026427215652,
-          "p_vs_50_not_used_for_rank": 3.0018736228074743e-07
+          "n": 6909,
+          "n_hit": 3650,
+          "hit_rate": 0.5282964249529599,
+          "p_vs_50_not_used_for_rank": 2.705613151148132e-06
         },
-        "pending_far": 897,
+        "pending_far": 838,
         "min_dist": 0.03
       },
       "rank": 11
